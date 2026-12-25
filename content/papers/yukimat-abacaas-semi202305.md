@@ -24,7 +24,7 @@ links:
 slides:
   - https://www.slideshare.net/slideshow/embed_code/key/d9S97T2eszpdBE
 awards:
-  - name: "2023年度 年間最優秀発表賞"
+  - name: 2023年度年間最優秀発表賞
     date: 2024-07-18
     event: 電子情報通信学会 SeMI
     recipients: 松田裕貴
