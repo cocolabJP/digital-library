@@ -1,0 +1,15 @@
+---
+const PATHS = {
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  cloud: 'M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.02A4 4 0 0 1 17.5 18.5z',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5',
+  filter: 'M4 6h16M7 12h10M10 18h4',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  copy: 'M9 9h10v11H9zM5 15V4h10',
+  building: 'M4 20.5h16M6 20.5V4h12v16.5M9.5 8h1M13.5 8h1M9.5 12h1M13.5 12h1M10.5 20.5V16h3v4.5',
+};
+interface Props { name: keyof typeof PATHS }
+---
+<svg class={`icon icon-${Astro.props.name}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={PATHS[Astro.props.name]} /></svg>

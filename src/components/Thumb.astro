@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { href } from '../lib/data.js';
+const { item, width = 480, eager = false } = Astro.props;
+---
+<div class:list={['thumb', item.thumb ? item.fit : 'tile']}>
+  {item.thumb
+    ? <Image src={item.thumb} alt="" width={width} densities={[1, 1.6]} quality={76} loading={eager ? 'eager' : 'lazy'} />
+    : <img src={href('/logomark.png')} alt="" width="64" height="64" loading="lazy" />}
+</div>

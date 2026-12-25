@@ -1,0 +1,18 @@
+---
+import A from '../../components/A.astro';
+import Base from '../../layouts/Base.astro';
+import PaperGrid from '../../components/PaperGrid.astro';
+import { library } from '../../lib/data.js';
+export async function getStaticPaths() {
+  const { organizations } = await library();
+  return organizations.filter((o: any) => o.papers.length).map((o: any) => ({ params: { id: o.id } }));
+}
+const { organizations } = await library();
+const o: any = organizations.find((x: any) => x.id === Astro.params.id);
+---
+<Base title={o.label} crumbs={[['連携機関', '/organizations/']]}>
+  <h1>{o.label}</h1>
+  {(o.url || o.links.length > 0) && <p class="actions">{o.url && <A class="button" href={o.url}>公式サイト</A>}{o.links.map((l: any) => <A class="button" href={l.url}>{l.label}</A>)}</p>}
+  <h2><span>論文</span><small>{o.papers.length}件</small></h2>
+  <PaperGrid papers={o.papers} />
+</Base>

@@ -1,0 +1,805 @@
+# キーワード語彙集（統制語彙）
+# en: 英語名（必須・論文側ではこの名前で参照） / ja: 日本語名 / aliases: 別名・表記ゆれ（候補の提案と検索に使用）
+# 追加は `npm run keywords -- add "English Name" "日本語名"` でもできます。
+
+- id: 3d-printer
+  en: 3D Printer
+  ja: 3Dプリンタ
+  aliases:
+    - 3D printing
+    - 3D-printed
+- id: abacus
+  en: Abacus
+  ja: そろばん
+  aliases:
+    - 算盤
+    - 珠算
+    - soroban
+- id: accessibility
+  en: Accessibility
+  ja: アクセシビリティ
+  aliases:
+    - accessible
+- id: acoustic-signal-processing
+  en: Acoustic Signal Processing
+  ja: 音響信号処理
+  aliases:
+    - acoustic
+    - 可聴音
+    - 音響
+    - sound source
+- id: active-learning
+  en: Active Learning
+  ja: アクティブラーニング
+- id: activity-recognition
+  en: Activity Recognition
+  ja: 行動認識
+  aliases:
+    - human activity recognition
+    - HAR
+    - 動作認識
+    - activity tracking
+- id: affective-computing
+  en: Affective Computing
+  ja: 感性情報処理
+  aliases:
+    - 感情計算
+    - affective
+- id: algorithms
+  en: Algorithms
+  ja: アルゴリズム
+- id: annotation
+  en: Annotation
+  ja: アノテーション
+  aliases:
+    - annotator
+    - labeling
+- id: anonymity
+  en: Anonymity
+  ja: 匿名性
+- id: ar-marker
+  en: AR Marker
+  ja: ARマーカ
+  aliases:
+    - ArUco
+    - fiducial marker
+- id: art
+  en: Art
+  ja: アート
+  aliases:
+    - 美術
+    - 芸術
+    - artwork
+    - painting
+- id: artificial-intelligence-of-things
+  en: Artificial Intelligence of Things
+  ja: AIoT, モノの人工知能
+  aliases:
+    - Artificial Intelligent of Things
+    - AIoT
+    - モノの人工知能
+- id: augmented-reality
+  en: Augmented Reality
+  ja: AR・拡張現実感
+  aliases:
+    - AR
+    - 拡張現実
+- id: autonomous-driving-car
+  en: Autonomous Driving Car
+  ja: 自動運転車
+  aliases:
+    - autonomous vehicle
+    - self-driving
+    - 自動運転
+- id: avatar
+  en: Avatar
+  ja: アバター
+- id: behavior-change
+  en: Behavior Change
+  ja: 行動変容
+  aliases:
+    - behaviour change
+    - 行動変化
+- id: behavior-sensing
+  en: Behavior Sensing
+  ja: 行動センシング
+- id: big-data
+  en: Big Data
+  ja: ビッグデータ
+- id: big-five-personality-traits
+  en: Big Five Personality Traits
+  ja: ビッグファイブ性格特性
+  aliases:
+    - Big Five
+- id: blink
+  en: Blink
+  ja: まばたき
+  aliases:
+    - blinking
+    - 瞬き
+- id: bluetooth-low-energy
+  en: Bluetooth Low Energy
+  ja: BLE
+  aliases:
+    - Bluetooth
+- id: civictech
+  en: CivicTech
+  ja: シビックテック
+  aliases:
+    - Civic Tech
+    - 市民参加
+- id: clustering
+  en: Clustering
+  ja: クラスタリング
+- id: context-aware-system
+  en: Context-Aware System
+  ja: コンテキスト認識システム
+  aliases:
+    - context-aware
+- id: contrastive-learning
+  en: Contrastive Learning
+  ja: 対照学習
+- id: crowdedness-estimation
+  en: Crowdedness Estimation
+  ja: 混雑度推定
+  aliases:
+    - crowdedness
+    - congestion
+    - 混雑度
+    - 混雑
+- id: crowdsourcing
+  en: Crowdsourcing
+  ja: クラウドソーシング
+  aliases:
+    - crowd worker
+    - crowdsourced
+- id: cutlery
+  en: Cutlery
+  ja: カトラリー
+  aliases:
+    - chopstick
+    - spoon
+    - 食器
+- id: cycle-sensing
+  en: Cycle Sensing
+  ja: 自転車センシング
+  aliases:
+    - bicycle
+    - cyclist
+    - cycling
+    - 自転車
+    - サイクリスト
+- id: cyclist-points-of-interest
+  en: Cyclist Points of Interest
+  ja: CPoI, サイクリストPoI
+  aliases:
+    - CPoI
+    - サイクリストPoI
+- id: data-integration
+  en: Data Integration
+  ja: データ統合
+  aliases:
+    - データの統合
+- id: dataset
+  en: Dataset
+  ja: データセット
+  aliases:
+    - image dataset
+- id: deep-learning
+  en: Deep Learning
+  ja: 深層学習
+- id: destructive-animals
+  en: Destructive Animals
+  ja: 害獣
+  aliases:
+    - 鳥獣害
+- id: device-re-identification
+  en: Device Re-identification
+  ja: デバイス再同定
+  aliases:
+    - address carry-over
+    - アドレスキャリーオーバー
+- id: differential-privacy
+  en: Differential Privacy
+  ja: 差分プライバシ
+- id: digital-twin
+  en: Digital Twin
+  ja: デジタルツイン
+- id: disaster
+  en: Disaster
+  ja: 災害
+  aliases:
+    - 防災
+    - 避難
+    - evacuation
+- id: disaster-damage-assessment
+  en: Disaster Damage Assessment
+  ja: 災害被害評価
+- id: disaster-response
+  en: Disaster Response
+  ja: 災害対応
+- id: display
+  en: Display
+  ja: ディスプレイ
+- id: distributed-computing
+  en: Distributed Computing
+  ja: 分散コンピューティング
+  aliases:
+    - decentralized
+    - 分散処理
+- id: edge-ai
+  en: Edge AI
+  ja: エッジAI
+  aliases:
+    - edge device
+- id: education
+  en: Education
+  ja: 教育
+  aliases:
+    - learning
+    - students
+    - 学習者
+- id: elderly-people
+  en: Elderly people
+  ja: 高齢者
+  aliases:
+    - older adults
+    - elderly
+    - seniors
+- id: electronic-circuit
+  en: Electronic Circuit
+  ja: 電子回路
+- id: emg
+  en: EMG
+  aliases:
+    - electromyography
+    - sEMG
+    - 筋電
+- id: emotion-recognition
+  en: Emotion Recognition
+  ja: 感情認識
+  aliases:
+    - emotion estimation
+    - 心理状態
+    - 感情推定
+- id: explainable-ai
+  en: Explainable AI
+  ja: 説明可能なAI
+  aliases:
+    - Exprainable AI
+    - XAI
+    - explainable
+- id: eye-tracking
+  en: Eye Tracking
+  ja: アイトラッキング
+  aliases:
+    - eye-tracking
+    - eye tracker
+    - アイトラッカ
+- id: federated-learning
+  en: Federated Learning
+  ja: 連合学習
+- id: filter-bubble
+  en: Filter Bubble
+  ja: フィルターバブル
+- id: fishing
+  en: Fishing
+  ja: 釣り
+- id: fitness
+  en: Fitness
+  ja: フィットネス
+  aliases:
+    - exercise
+    - トレーニング
+- id: frail
+  en: Frail
+  ja: フレイル
+- id: gamification
+  en: Gamification
+  ja: ゲーミフィケーション
+  aliases:
+    - gamified
+    - ゲーム要素
+- id: garbage
+  en: Garbage
+  ja: ゴミ
+  aliases:
+    - litter
+    - waste
+    - ごみ
+- id: garbage-content-estimation
+  en: Garbage Content Estimation
+  ja: ゴミ種別認識
+  aliases:
+    - garbage recognition
+- id: gaze-tracking
+  en: Gaze Tracking
+  ja: 視線トラッキング
+  aliases:
+    - gaze
+    - 視線
+- id: geographic-information
+  en: Geographic Information
+  ja: 地理空間情報
+- id: giga-school-program
+  en: GIGA School Program
+  ja: GIGAスクール構想
+  aliases:
+    - GIGAスクール
+- id: hand-tracking
+  en: Hand Tracking
+  ja: ハンドトラッキング
+- id: healthcare
+  en: Healthcare
+  ja: ヘルスケア
+  aliases:
+    - health
+    - 健康
+- id: heart-failure
+  en: Heart Failure
+  ja: 心不全
+- id: human-mobility-analysis
+  en: Human Mobility Analysis
+  ja: 人流・移動分析
+  aliases:
+    - human mobility
+    - 人流分析
+- id: human-computer-interaction
+  en: Human-Computer Interaction
+  ja: HCI, 人とコンピュータのインタラクション
+  aliases:
+    - HCI
+- id: human-food-interaction
+  en: Human-Food Interaction
+  ja: 人と食べ物のインタラクション
+  aliases:
+    - taste
+    - eating
+    - 味覚
+    - 飲料
+- id: human-object-interaction
+  en: Human-Object Interaction
+  ja: 人とモノのインタラクション
+- id: image-processing
+  en: Image Processing
+  ja: 画像処理
+- id: image-recognition
+  en: Image Recognition
+  ja: 画像認識
+- id: imu
+  en: IMU
+  ja: 慣性センサ
+  aliases:
+    - inertial sensor
+    - inertial measurement unit
+    - 慣性計測
+    - 加速度
+- id: indoor-environment-sensing
+  en: Indoor Environment Sensing
+  ja: 屋内環境センシング
+- id: information-provisioning
+  en: Information Provisioning
+  ja: 情報提示
+- id: interaction-platform
+  en: Interaction Platform
+  ja: 対話プラットフォーム
+- id: interface
+  en: Interface
+  ja: インタフェース
+- id: iot
+  en: IoT
+  ja: Internet of Things
+  aliases:
+    - モノのインターネット
+- id: k-anonymity
+  en: K-anonymity
+  ja: k-匿名性
+- id: large-language-models
+  en: Large Language Models
+  ja: 大規模言語モデル, LLM
+  aliases:
+    - LLM
+    - 大規模言語モデル
+- id: learning-support-systems
+  en: Learning Support Systems
+  ja: 学習支援システム
+  aliases:
+    - learning support
+    - 学習支援
+- id: lidar
+  en: LiDAR
+- id: littering-garbage
+  en: Littering Garbage
+  ja: ポイ捨てゴミ
+- id: local-llm
+  en: Local LLM
+  ja: ローカルLLM
+- id: location-based-services
+  en: Location Based Services
+  ja: 位置情報システム
+- id: machine-learning
+  en: Machine Learning
+  ja: 機械学習
+  aliases:
+    - 機械学習モデル
+- id: map
+  en: Map
+  ja: 地図
+  aliases:
+    - illustrated map
+    - イラスト地図
+- id: medical-informatics
+  en: Medical Informatics
+  ja: 医療情報学
+  aliases:
+    - clinical
+    - 医療
+- id: medicine
+  en: Medicine
+  ja: 薬
+- id: meeting
+  en: Meeting
+  ja: 会議
+- id: mobile-computing
+  en: Mobile Computing
+  ja: モバイルコンピューティング
+  aliases:
+    - mobile device
+    - モバイルデバイス
+- id: modeling
+  en: Modeling
+  ja: モデリング
+- id: monitoring
+  en: Monitoring
+  ja: みまもり
+- id: motion-sensing
+  en: Motion Sensing
+  ja: モーションセンシング
+  aliases:
+    - motion capture
+    - モーションキャプチャ
+- id: multimodal-interaction
+  en: Multimodal Interaction
+  ja: マルチモーダルインタラクション
+- id: multimodal-sensing
+  en: Multimodal Sensing
+  ja: マルチモーダルセンシング
+  aliases:
+    - multimodal
+    - マルチモーダル
+- id: museum
+  en: Museum
+  ja: 博物館
+  aliases:
+    - 美術館
+- id: nudge
+  en: Nudge
+  ja: ナッジ
+- id: olfactory-interface
+  en: Olfactory Interface
+  ja: 香り提示デバイス
+  aliases:
+    - olfactory
+    - 嗅覚
+    - 香り
+- id: omnidirectional-camera-360-degree-camera
+  en: Omnidirectional Camera/360-degree Camera
+  ja: 360度カメラ
+  aliases:
+    - omnidirectional camera
+    - 360-degree camera
+    - 全方位カメラ
+- id: online-lecture
+  en: Online Lecture
+  ja: オンライン教育
+  aliases:
+    - online lectures
+- id: online-survey
+  en: Online Survey
+  ja: オンライン調査
+  aliases:
+    - questionnaire
+    - オンラインアンケート
+- id: open-data
+  en: Open Data
+  ja: オープンデータ
+- id: openface
+  en: OpenFace
+  ja: 顔画像分析ライブラリ
+- id: operation-support-system
+  en: Operation Support System
+  ja: 業務サポートシステム
+- id: opportunistic-networks
+  en: Opportunistic Networks
+  ja: 機会的ネットワーク
+- id: optical-flow
+  en: Optical Flow
+  ja: オプティカルフロー
+- id: origin-destination-estimation
+  en: Origin-Destination Estimation
+  ja: OD推定
+  aliases:
+    - origin-destination
+    - ODデータ
+- id: participatory-sensing
+  en: Participatory Sensing
+  ja: 参加型センシング
+  aliases:
+    - crowdsensing
+    - ユーザ参加型センシング
+    - ユーザ参加型
+    - ユーザー参加型
+- id: people-flow-estimation
+  en: People Flow Estimation
+  ja: 人流推定
+  aliases:
+    - people flow
+    - 人流
+    - crowd flow
+- id: person-re-identification
+  en: Person Re-identification
+  ja: 人物再同定
+  aliases:
+    - ReID
+- id: personality
+  en: Personality
+  ja: パーソナリティ
+- id: personalized-guide
+  en: Personalized Guide
+  ja: 個人適応型観光ガイド
+- id: persuasive-technology
+  en: Persuasive Technology
+  ja: 説得工学
+  aliases:
+    - persuasive
+    - persuasion
+- id: photo
+  en: Photo
+  ja: 写真
+  aliases:
+    - photograph
+- id: platform
+  en: Platform
+  ja: プラットフォーム
+- id: points-of-interest
+  en: Points of Interest
+  ja: PoI
+  aliases:
+    - point of interest
+- id: privacy
+  en: Privacy
+  ja: プライバシ
+- id: programming-study
+  en: Programming Study
+  ja: プログラミング学習
+  aliases:
+    - programming
+- id: public-transportation
+  en: Public Transportation
+  ja: 公共交通機関
+  aliases:
+    - public transport
+    - 路線バス
+    - 公共交通
+    - fixed-route bus
+- id: quality-assessment
+  en: Quality Assessment
+  ja: 品質評価
+  aliases:
+    - 品質
+    - quality
+- id: race-walk
+  en: Race Walk
+  ja: 競歩
+  aliases:
+    - race walking
+- id: randomized-mac-address
+  en: Randomized MAC Address
+  ja: ランダム化MACアドレス
+  aliases:
+    - MAC address randomization
+    - randomized address
+    - ランダムMACアドレス
+- id: recommender-system
+  en: Recommender System
+  ja: 推薦システム
+  aliases:
+    - recommendation
+    - 推薦
+- id: resource-constrained-environments
+  en: Resource-Constrained Environments
+  ja: リソース制約環境
+  aliases:
+    - resource-constrained
+- id: response-quality
+  en: Response Quality
+  ja: 応答品質
+- id: rgb-camera
+  en: RGB Camera
+  ja: RGBカメラ
+  aliases:
+    - camera
+    - カメラ
+- id: satisficing
+  en: Satisficing
+  ja: 努力の最小限化
+- id: secret-spot
+  en: Secret Spot
+  ja: 穴場
+- id: sensing-platform
+  en: Sensing Platform
+  ja: センシングプラットフォーム
+- id: sensor-network
+  en: Sensor Network
+  ja: センサネットワーク
+- id: small-language-model
+  en: Small Language Model
+  ja: 小規模言語モデル, SLM
+  aliases:
+    - SLM
+    - 小規模言語モデル
+- id: smart-city
+  en: Smart City
+  ja: スマートシティ
+- id: smart-home
+  en: Smart Home
+  ja: スマートホーム
+  aliases:
+    - smart homes
+    - smart environment
+- id: smart-tourism
+  en: Smart Tourism
+  ja: スマート観光
+  aliases:
+    - cycle tourism
+- id: smartphone-application
+  en: Smartphone Application
+  ja: スマホアプリ
+  aliases:
+    - smartphone
+    - スマートフォン
+- id: social-networking-services
+  en: Social Networking Services
+  ja: ソーシャル・ネットワーキング・サービス
+  aliases:
+    - SNS
+    - social media
+- id: spoken-dialogue-system
+  en: Spoken Dialogue System
+  ja: 音声対話システム
+  aliases:
+    - dialogue system
+    - 対話システム
+    - argumentative dialogue
+- id: sports
+  en: Sports
+  ja: スポーツ
+  aliases:
+    - athlete
+    - 競技
+    - 選手
+- id: statistical-testing
+  en: Statistical Testing
+  ja: 統計検定
+  aliases:
+    - 統計分析
+- id: street-stroll
+  en: Street Stroll
+  ja: まち歩き
+- id: subjective-perception
+  en: Subjective Perception
+  ja: 主観的知覚
+  aliases:
+    - perceived
+    - 主観
+- id: sustainability
+  en: Sustainability
+  ja: サステナビリティ
+- id: tactile-paving
+  en: Tactile Paving
+  ja: 点字ブロック
+  aliases:
+    - 視覚障がい者誘導用ブロック
+- id: telephone-of-things
+  en: Telephone of Things
+  ja: 電話回線を用いたモノの通信
+- id: television-viewing-log
+  en: Television Viewing Log
+  ja: 視聴履歴データ
+  aliases:
+    - Televition Viewing Log
+    - television viewing
+    - viewing history
+    - テレビ視聴履歴
+    - 視聴履歴
+- id: tourism
+  en: Tourism
+  ja: 観光
+  aliases:
+    - tourist
+    - sightseeing
+- id: tourism-support
+  en: Tourism Support
+  ja: 観光支援
+- id: tourist-satisfaction
+  en: Tourist Satisfaction
+  ja: 観光満足度
+- id: trouble-shooting
+  en: Trouble Shooting
+  ja: トラブルシュート
+- id: tv
+  en: TV
+  ja: テレビ
+  aliases:
+    - television
+- id: urban-environment-sensing
+  en: Urban Environment Sensing
+  ja: 都市環境センシング
+  aliases:
+    - urban sensing
+    - urban environment
+    - 都市環境
+- id: virtual-agent
+  en: Virtual Agent
+  ja: バーチャルエージェント
+  aliases:
+    - conversational agent
+    - virtual agents
+- id: virtual-reality
+  en: Virtual Reality
+  ja: VR・仮想現実感
+  aliases:
+    - VR
+    - 仮想現実
+- id: vision-language-model
+  en: Vision Language Model
+  ja: 視覚言語モデル, VLM
+  aliases:
+    - VLM
+    - vision-language model
+- id: visual-impairment
+  en: Visual Impairment
+  ja: 視覚障害
+  aliases:
+    - visually impaired
+    - 視覚障がい
+    - blind
+- id: visual-thinking-strategies
+  en: Visual Thinking Strategies
+  ja: 対話型鑑賞, VTS
+  aliases:
+    - VTS
+    - 対話型芸術鑑賞
+- id: vr-headset
+  en: VR Headset
+  ja: VRヘッドセット
+  aliases:
+    - head-mounted display
+    - HMD
+- id: wearable-computing
+  en: Wearable Computing
+  ja: ウェアラブルコンピューティング
+  aliases:
+    - wearable
+    - ウェアラブル
+    - smartwatch
+- id: web-application
+  en: Web Application
+  ja: Webアプリケーション
+  aliases:
+    - web app
+    - ブラウザ
+- id: web-retrieval
+  en: Web Retrieval
+  ja: Web検索
+- id: wild-animal-sensing
+  en: Wild Animal Sensing
+  ja: 野生動物センシング
+  aliases:
+    - wildlife
+    - 野生動物
+- id: yoga
+  en: Yoga
+  ja: ヨガ
+  aliases:
+    - yoga pose

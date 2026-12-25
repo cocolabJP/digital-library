@@ -1,0 +1,254 @@
+# 論文ページに付かない受賞（論文の受賞は、各論文ファイルの awards に書く）
+# recipients: 受賞者。先頭の人を筆頭として、統計の色を分ける
+# title: 受賞の対象。無ければ省いてよい
+
+- name: ノミネート
+  title: AbaCaaS： 情報技術で実現する未来の「そろばん」学習
+  date: 2026-03
+  event: 異能vationジェネレーションアワード
+  recipients: 松田裕貴, 小嵜泰造, 𠮷村太斗
+- name: 素数株式会社 企業特別賞
+  title: "PneuSpoon: 香りで味を作る未来のスプーン"
+  date: 2026-03
+  event: 異能vationジェネレーションアワード
+  recipients: 真弓大輝, 中村優吾, 松田裕貴, 安本慶一
+- name: "2025年度教育貢献賞"
+  title: 情報工学探究の立ち上げ・実施における貢献
+  date: 2026-03
+  event: 岡山大学工学部
+  recipients: 明石卓也, 松田裕貴
+- name: "2024年度教育貢献賞"
+  title: 実践プログラミングの立ち上げ・実施における貢献
+  date: 2025-03
+  event: 岡山大学工学部
+  recipients: 門田暁人, 乃村能成, 松田裕貴, 渡邊誠也
+- name: 特別賞
+  title: AbaCaaS： 算盤の盤面認識に基づく珠算学習支援システム
+  date: 2024-12
+  event: ヒーローズ・リーグ2024
+  recipients: 松田裕貴
+- name: 銅賞
+  title: 桜咲プロジェクト in 奈良
+  date: 2024-03
+  event: アーバンデータチャレンジ2023
+  recipients: 佐藤拓也, 松田裕貴, 松浦大輝
+- name: "2023年度異能ジェネレーションアワード 「食に関する分野賞」"
+  title: 食べて、塗って、健やかに「eat2pic」
+  date: 2024-03
+  event: 異能vation
+  recipients: 中村優吾, 中岡黎, 松田裕貴, 安本慶一
+- name: "2023年度異能ジェネレーションアワード 「部門ノミネート」"
+  title: "Kaolid: 蓋型嗅覚インターフェースで味覚を拡張。糖分摂取量低減への新たな可能性。"
+  date: 2024-03
+  event: 異能vation
+  recipients: 真弓大輝, 中村優吾, 松田裕貴, 三崎慎也, 安本慶一
+- name: NAIST PRESIDENT's Fellow 2023
+  date: 2024-02
+  event: 奈良先端科学技術大学院大学
+  recipients: 松田裕貴
+- name: Honorable Mention Award
+  title: "Tongar: IoTトングでごみ拾いすることでポイ捨て問題の解決へ"
+  date: 2023-11
+  event: GOOD DESIGN NEW HOPE AWARD
+  recipients: 立花巧樹
+- name: 第11回キャリア教育推進連携表彰 「優秀賞」
+  title: 生駒市立生駒南第二小学校全校児童がつくる地域の魅力発信アプリ「にしょロボくん」プロジェクト
+  date: 2022-12
+  event: 文部科学省・経済産業省
+  recipients: にしょロボくんプロジェクトチーム（生駒南第二小学校・生駒市・Code for Ikoma・奈良先端大）
+- name: 第5回日本ICT教育アワード 「経済産業大臣賞」
+  title: 教員からのボトムアップで推進する生駒市のやわらかいICT教育改革
+  date: 2022-11
+  event: 全国ICT教育首長協議会
+  recipients: 生駒市
+- name: "2021年度ベスト育児制度賞"
+  title: 子どもたち目線で作った「日本で一番ニッチ」な地域の魅力発信アプリ
+  date: 2022-09
+  event: イクハク・育児助成金白書
+  recipients: 尾崎えり子, 日高興人, 小野博之, 仲林政子, 西浦弘望, 久保進也, 城野聖一, 吉田友子, 松田裕貴
+- name: ベストカンバーサント賞
+  date: 2022-07
+  event: 情報処理学会 マルチメディア、分散、協調とモバイル（DICOMO 2022）シンポジウム
+  recipients: 松田裕貴
+- name: ベストカンバーサント賞
+  date: 2020-12
+  event: Ubiquitous Wearable Workshop 2020
+  recipients: 松田裕貴
+- name: 優秀賞
+  title: Bo：Song
+  date: 2020-12
+  event: MCPCナノコン応用コンテスト
+  recipients: 大井一輝, 中部仁, 松田明大, 中村優吾, 松田裕貴
+- name: 金賞
+  title: 画像データを用いた深層学習による天井の被害検出システムの開発
+  date: 2020-10
+  event: 大成学術財団
+  recipients: 川口健一, 水本旭洋, 松田裕貴
+- name: 博士後期課程 最優秀学生賞
+  date: 2019-03
+  event: 奈良先端科学技術大学院大学
+  recipients: 松田裕貴
+- name: テクニカルナイトセッション優秀発表賞（１位）
+  title: 行動変容を誘発するインタラクティブサイネージに対するユーザ検知回避手法の実践的検証
+  date: 2018-07
+  event: 情報処理学会 DICOMO 2018
+  recipients: 中村優吾, 松田裕貴, 河中祥吾, 張志華, 梅津吉雅, 高田将志, 佐々木渉, 徳田博行
+- name: 子供アプリケーション賞
+  title: "4919 for Ikoma"
+  date: 2018-02
+  event: Linked Open Data Challenge 2017
+  recipients: 河中祥吾, 松田裕貴
+- name: ヤフー賞
+  title: "4919 for Ikoma"
+  date: 2018-02
+  event: Linked Open Data Challenge 2017
+  recipients: 河中祥吾, 松田裕貴
+- name: CivicTech部門賞
+  title: "4919 for Ikoma"
+  date: 2017-12
+  event: Mashup Awards 2017
+  recipients: 河中祥吾, 松田裕貴
+- name: 本選ファイナリスト賞
+  title: ＃彼女とデートなうに使うよ。
+  date: 2017-07
+  event: SPAJAM2017
+  recipients: 高橋雄太, 松田裕貴, 音田恭宏, 高城賢大, 米岡尚樹
+- name: テクニカルナイトセッション優秀発表賞（１位）
+  title: Deep learningによる物体認識技術の回避に向けた擬態手法の実践的検証
+  date: 2017-06
+  event: 情報処理学会 DICOMO 2017
+  recipients: 中村優吾, 松田裕貴, 音田恭宏, 河中祥吾, 雨森千周, 千住琴音, 米澤拓也
+- name: 大阪予選 優秀賞
+  title: ゆれぽいんと
+  date: 2017-04
+  event: SPAJAM2017
+  recipients: 高橋雄太, 音田恭宏, 高城賢大, 米岡尚樹, 松田裕貴
+- name: 光賞
+  title: “WAISTON Belt” ベルトアタッチ型IoTデバイスによる生活習慣改善の支援サービス
+  date: 2017-03
+  event: ICTビジネス研究会主催 第3回 ビジネスモデル発見＆発表会 全国大会
+  recipients: 松田裕貴, 中村優吾
+- name: ファイナリスト賞
+  title: "ParmoSense : 観光客の「楽しい」をシェアするプラットフォーム"
+  date: 2017-03
+  event: チャレンジ!!オープンガバナンス 2016
+  recipients: 松田裕貴, 河中祥吾
+- name: キャンパス部門 最優秀賞
+  title: “WAISTON Belt” ベルトアタッチ型IoTデバイスによる生活習慣改善の支援サービス
+  date: 2016-12
+  event: ICTビジネス研究会主催 第3回 ビジネスモデル発見＆発表会 近畿大会
+  recipients: 松田裕貴, 中村優吾
+- name: キャンパス部門 最優秀特別賞
+  title: “WAISTON Belt” ベルトアタッチ型IoTデバイスによる生活習慣改善の支援サービス
+  date: 2016-12
+  event: ICTビジネス研究会主催 第3回 ビジネスモデル発見＆発表会 近畿大会
+  recipients: 松田裕貴, 中村優吾
+- name: テクニカルナイトセッション優秀発表賞（２位）
+  title: 個人情報保護のための焦電型赤外線センサ検知回避法の実践的検証
+  date: 2016-07
+  event: 情報処理学会 DICOMO 2016
+  recipients: 松田裕貴, 中村優吾, 金平卓也, 荒川周造, 守谷一希, 小芝涼太
+- name: "3rd Prize"
+  title: Belt-attached IoT Device “WAISTON Belt”
+  date: 2016-07
+  event: "深游记 2016 “一带一路” Asian Makers’ Camp: Make with Shenzhen"
+  recipients: 松田裕貴, 中村優吾
+- name: 博士前期課程 最優秀学生賞
+  date: 2016-03
+  event: 奈良先端科学技術大学院大学
+  recipients: 松田裕貴
+- name: 特別賞
+  title: ベルト装着型自動腹囲測定ウェアラブルデバイス「おなかのげんじつ」
+  date: 2016-03
+  event: 株式会社リバネス 主催 第5回 超異分野学会 関西大会
+  recipients: 松田裕貴, 中村優吾
+- name: ベストビジネスプラン賞
+  title: "Belt-mounted Wearable Device : WAISTON Belt"
+  date: 2015-12
+  event: CICP（Creative and International Competitiveness Project）ワークショップ2015
+  recipients: 松田裕貴, 中村優吾
+- name: IoT NEWS賞
+  title: おなかのげんじつ２
+  date: 2015-11
+  event: Mashup Awards 11
+  recipients: 松田裕貴, 長谷川高志, 中村優吾
+- name: 総務省近畿総合通信局長賞
+  title: ベルト型自動腹囲測定ウェアラブルデバイス「おなかのげんじつ」
+  date: 2015-10
+  event: OIHスタートアップピッチ2015
+  recipients: 松田裕貴, 中村優吾, 長谷川高志
+- name: IDCフロンティア賞
+  title: 調味料から健康に「ちょみけん」
+  date: 2015-10
+  event: Field TechUP Program デモデー
+  recipients: 松田裕貴, 守谷一希, 金平卓也, 荒川周造, 小芝涼太, 田村洋輔
+- name: 最優秀賞
+  title: おなかのげんじつ
+  date: 2015-06
+  event: オムロンベンチャーズ（株）主催 オムロンコトチャレンジ
+  recipients: 松田裕貴, 長谷川高志
+- name: 学生奨励賞（高専部門）
+  title: 街灯これくしょん
+  date: 2015-03
+  event: Linked Open Data Challenge 2014
+  recipients: 松田裕貴, 玉井雄一郎
+- name: 優秀賞
+  title: T☆L Perc!! by T-KIZ
+  date: 2014-11
+  event: Mashup Awards 10
+  recipients: 泉将之, 三上航人, 辻巧斗, 松田裕貴
+- name: U-23賞
+  title: T☆L Perc!! by T-KIZ
+  date: 2014-11
+  event: Mashup Awards 10
+  recipients: 泉将之, 三上航人, 辻巧斗, 松田裕貴
+- name: ウェアラブル部門賞
+  title: おなかのげんじつ
+  date: 2014-11
+  event: Mashup Awards 10
+  recipients: 松田裕貴, 岩波慶一朗, 長谷川高志, 石岡匠也, 斉藤直矢
+- name: きのコラボ賞
+  title: おなかのげんじつ
+  date: 2014-11
+  event: Mashup Awards 10
+  recipients: 松田裕貴, 岩波慶一朗, 長谷川高志, 石岡匠也, 斉藤直矢
+- name: メタデータ賞
+  title: StekyMemory
+  date: 2014-11
+  event: Mashup Awards 10
+  recipients: 松田裕貴
+- name: オープンデータアプリ総務大臣奨励賞
+  title: NGY Night Street Advisor 〜 明るい夜道を案内する安心・安全な歩行者ナビゲーションシステム
+  date: 2014-06
+  event: 「電波の日・情報通信月間」記念中央式典
+  recipients: 松田裕貴, 新井イスマイル
+- name: 優秀賞
+  title: フォトロケハンター!!
+  date: 2014-03
+  event: オープンデータ流通推進コンソーシアム、総務省主催 オープンデータ・アプリコンテスト
+  recipients: 松田裕貴, ほか（株式会社jig.jp チーム・メガサバ）
+- name: 学生奨励賞
+  title: 明石高専の行事予定・シラバス・時間割などのオープンデータ化
+  date: 2014-03
+  event: Linked Open Data Challenge 2013
+  recipients: 井谷武史, 新井イスマイル, 中田季利, 泉将之, 平嶋洋大, 松田裕貴
+- name: 最優秀賞
+  title: NGY Night Street Advisor 〜 明るい夜道を案内する安心・安全な歩行者ナビゲーションシステム
+  date: 2014-02
+  event: 経済産業省・総務省主催 オープンデータ ユースケースコンテスト
+  recipients: 松田裕貴, 新井イスマイル
+- name: 最優秀賞・オーディエンス賞
+  title: 街の明るさを視覚化！ - みんなのスマホでデータ収集
+  date: 2013-12
+  event: 神戸ITフェスティバル2013 3分ピッチで魅力を伝える！僕の私のスゴいIT！ ～研究・製品・サービス編～
+  recipients: 松田裕貴
+- name: U-23賞
+  title: actif - 高専祭をてのひらに
+  date: 2013-11
+  event: Mashup Awards 9
+  recipients: 松田裕貴, ほか（Code for KOSEN）
+- name: 最優秀賞（ユビテック賞）
+  title: 気象情報を考慮した食品安全性解析
+  date: 2013-09
+  event: Live E!プロジェクト第2回サイエンスコンテスト
+  recipients: 松田裕貴, 岩波慶一朗, 冨士原匡隆

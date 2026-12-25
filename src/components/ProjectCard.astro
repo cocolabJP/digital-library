@@ -1,0 +1,8 @@
+---
+import Thumb from './Thumb.astro';
+const { project: x } = Astro.props;
+---
+<li class="card">
+  <Thumb item={x} />
+  <div class="card-body"><h3><a href={x.href}>{x.title}</a></h3><p class="card-meta">{x.papers.length ? `論文 ${x.papers.length}件` : '論文の登録なし'}</p></div>
+</li>

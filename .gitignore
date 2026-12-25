@@ -1,0 +1,68 @@
+# このリポジトリは公開されます。迷ったファイルは notes/ か private/ に置いてください（どちらもコミットされません）。
+# docs/ は GitHub Pages で公開するファイルなので、無視しません。
+
+# 依存パッケージ・生成物
+node_modules/
+/dist/
+.astro/
+.cache/
+coverage/
+
+# 内部のメモ・公開前の資料
+/notes/
+/private/
+*.private.*
+*.local.*
+*.local
+
+# 他のサービスから書き出したデータ、名簿や原稿の元ファイル
+rm_*.jsonl
+rm_*.csv
+*.xls
+*.xlsx
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.zip
+
+# PDF は、公開すると決めて public/files/ に置いたものだけ
+*.pdf
+!/public/files/**/*.pdf
+!/docs/files/**/*.pdf
+
+# パスワード・鍵・トークン
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets.*
+
+# 開発ツールの個人設定
+.claude/
+.t3/
+.mcp.json
+.vscode/
+.idea/
+
+# OS・エディタ・一時ファイル
+.DS_Store
+._*
+Thumbs.db
+~$*
+.~lock.*
+*~
+*.swp
+*.log
+*.tmp
+*.bak
+*.orig

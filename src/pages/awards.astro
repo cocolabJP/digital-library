@@ -1,0 +1,35 @@
+---
+import A from '../components/A.astro';
+import Era from '../components/Era.astro';
+import Base from '../layouts/Base.astro';
+import { library } from '../lib/data.js';
+import { ERA, withEra } from '../lib/era.js';
+const { awards } = await library();
+const groups = withEra([...Map.groupBy(awards, (a: any) => a.fiscalYear)].sort(([a], [b]) => b - a));
+---
+<Base title="受賞" banner="受賞">
+  <div class="library">
+    <nav id="years" aria-label="年度へ移動">{groups.map(({ fy: y, list, era }) => <>{era && <p>{ERA.before}</p>}<a href={`#y${y}`}>{y}年度<small>{list.length}</small></a></>)}</nav>
+    <div>
+      {groups.map(({ fy: y, list, era }) => (<>
+        {era && <Era />}
+        <section class="year" id={`y${y}`}>
+          <h2><span>{y}年度</span><small>{list.length}件</small></h2>
+          <ul class="rows awards">
+            {list.map((a: any) => (
+              <li class:list={{ hit: a.href }}>
+                <time datetime={a.date}>{a.date.replaceAll('-', '.')}</time>
+                <div>
+                  <p class="award-name"><strong>{a.name}</strong><span>{[a.event, a.by].filter(Boolean).join(' / ')}</span></p>
+                  {a.title && <p>{a.href ? <A href={a.href}>{a.title}</A> : a.title}</p>}
+                  {a.recipients && <p class="who">{a.recipients}</p>}
+                  {a.url && a.url !== a.href && <p class="who"><span class="over"><A href={a.url}>受賞の情報</A></span></p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </>))}
+    </div>
+  </div>
+</Base>

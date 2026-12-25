@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import Era from '../components/Era.astro';
+import Icon from '../components/Icon.astro';
+import PaperCard from '../components/PaperCard.astro';
+import Views from '../components/Views.astro';
+import { TYPES, library } from '../lib/data.js';
+import { ERA, withEra } from '../lib/era.js';
+const { papers, keywords } = await library();
+const groups = withEra([...Map.groupBy(papers, (p: any) => p.fiscalYear)].sort(([a], [b]) => b - a));
+const types = Object.entries(TYPES).map(([id, name]) => ({ id, name, n: papers.filter((p: any) => p.type.includes(id)).length })).filter((t) => t.n);
+const kws = keywords.filter((k: any) => k.papers.length).sort((a: any, b: any) => a.en.localeCompare(b.en, 'en'));
+---
+<Base banner="研究業績">
+  <form class="filters" id="filters" role="search" hidden>
+    <label class="search"><Icon name="search" /><span class="sr">論文を検索</span><input type="search" name="q" placeholder="題名・著者・要旨・キーワードで検索" autocomplete="off" /></label>
+    <button type="button" class="button filter-button" aria-expanded="false" aria-controls="conditions"><Icon name="filter" />絞り込み<b hidden></b></button>
+    <div class="conditions" id="conditions">
+    <fieldset class="segments">
+      <legend class="sr">種別</legend>
+      <label><input type="radio" name="type" value="" checked /><span>すべて</span></label>
+      {types.map((t) => <label><input type="radio" name="type" value={t.id} /><span>{t.name}</span></label>)}
+    </fieldset>
+    <div class="selects">
+      <label>時期
+        <select name="era">
+          <option value="">すべて</option>
+          <option value="after">{ERA.after}</option>
+          <option value="before">{ERA.before}</option>
+        </select>
+      </label>
+      <label>並び順
+        <select name="sort">
+          <option value="new">新しい順</option>
+          <option value="old">古い順</option>
+          <option value="title">題名順</option>
+        </select>
+      </label>
+      <label>区切り
+        <select name="group">
+          <option value="fy">年度</option>
+          <option value="y">年</option>
+        </select>
+      </label>
+      <label>キーワード
+        <select name="kw">
+          <option value="">指定なし</option>
+          {kws.map((k: any) => <option value={k.id}>{k.label}（{k.papers.length}）</option>)}
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="award" value="1" />受賞</label>
+      <label class="check"><input type="checkbox" name="slides" value="1" />スライドあり</label>
+    </div>
+    </div>
+  </form>
+
+  <div class="library">
+  <div class="result-bar">
+    <p id="count" aria-live="polite">{papers.length}件</p>
+    <div id="view" hidden><Views form="filters" value="grid" options={[{ value: 'grid', label: 'カード', icon: 'grid' }, { value: 'list', label: 'リスト', icon: 'list' }]} /></div>
+  </div>
+  <nav id="years" aria-label="年度へ移動">{groups.map(({ fy: y, list, era }) => <>{era && <p>{ERA.before}</p>}<a href={`#y${y}`}>{y}年度<small>{list.length}</small></a></>)}</nav>
+  <div id="results">
+    {groups.map(({ fy: y, list, era }, g) => (<>
+      {era && <Era />}
+      <section class="year" id={`y${y}`}>
+        <h2><span>{y}年度</span><small>{list.length}件</small></h2>
+        <ul class="cards">{list.map((p: any, i: number) => <PaperCard paper={p} eager={g === 0 && i < 4} />)}</ul>
+      </section>
+    </>))}
+    <p id="empty" class="empty" hidden>条件に合う論文がありません。<button type="button" class="button" id="clear">条件をすべて外す</button></p>
+  </div>
+  </div>
+</Base>
+
+<script>
+  import { ERA } from '../lib/era.js';
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const results = document.querySelector<HTMLElement>('#results')!;
+  const years = document.querySelector<HTMLElement>('#years')!;
+  const count = document.querySelector<HTMLElement>('#count')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const view = document.querySelector<HTMLElement>('#view')!;
+  const opener = document.querySelector<HTMLButtonElement>('.filter-button')!; // スマホだけに出る
+  const cards = [...results.querySelectorAll<HTMLElement>('.card')];
+  const title = (c: HTMLElement) => c.querySelector('h3')!.textContent!;
+  const DEFAULTS: Record<string, string> = { q: '', type: '', sort: 'new', group: 'fy', era: '', kw: '', award: '', slides: '', view: 'grid' };
+  const fold = (s: string) => s.normalize('NFKC').toLowerCase();
+
+  let index: Record<string, string> | undefined;
+  let loading: Promise<void> | undefined;
+  const loadIndex = () => (loading ??= fetch(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/search.json`)
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then((j) => { index = j; })
+    .catch(() => { loading = undefined; }));
+
+  function state() {
+    const d = new FormData(form);
+    return Object.fromEntries(Object.keys(DEFAULTS).map((k) => [k, String(d.get(k) ?? '').trim()]));
+  }
+
+  function render() {
+    const s = state();
+    const words = fold(s.q).split(/\s+/).filter(Boolean);
+    const text = (c: HTMLElement) => index?.[c.dataset.id!] ?? fold(c.textContent!);
+    const shown = cards.filter((c) =>
+      (!s.type || c.dataset.types!.split(' ').includes(s.type)) &&
+      (!s.era || (Number(c.dataset.fy) < ERA.fiscalYear) === (s.era === 'before')) &&
+      (!s.kw || c.dataset.kw!.split(' ').includes(s.kw)) &&
+      (!s.award || c.dataset.award) && (!s.slides || c.dataset.slides) &&
+      words.every((w) => text(c).includes(w)));
+
+    const order = new Map(cards.map((c, i) => [c, i])); // 初期表示は新しい順
+    const dir = s.sort === 'old' ? 1 : -1;
+    shown.sort((a, b) => s.sort === 'title' ? title(a).localeCompare(title(b), 'ja') : dir * a.dataset.date!.localeCompare(b.dataset.date!) || order.get(a)! - order.get(b)!);
+
+    const groups = new Map<string, HTMLElement[]>();
+    for (const c of shown) {
+      const key = s.sort === 'title' ? '' : c.dataset[s.group]!;
+      groups.set(key, [...(groups.get(key) ?? []), c]);
+    }
+    const unit = s.group === 'fy' ? '年度' : '年';
+    const sorted = [...groups].sort(([a], [b]) => dir * (Number(a) - Number(b)));
+    // 並び順の中で着任の前後が入れ替わる所に、境界を1つ入れる
+    const before = (c: HTMLElement) => Number(c.dataset.fy) < ERA.fiscalYear;
+    const flat = sorted.flatMap(([key, list]) => (key ? list : []));
+    const at = flat.findIndex((c, i) => i > 0 && before(c) !== before(flat[i - 1]));
+    const edge = at > 0 ? flat[at] : undefined;
+    const grid = (list: HTMLElement[]) => {
+      const ul = document.createElement('ul');
+      ul.className = s.view === 'list' ? 'cards as-list' : 'cards';
+      ul.append(...list);
+      return ul;
+    };
+    const divider = () => {
+      const p = document.createElement('p');
+      p.className = 'era';
+      p.textContent = ERA.label;
+      return p;
+    };
+    results.replaceChildren(empty, ...sorted.flatMap(([key, list]) => {
+      const section = document.createElement('section');
+      section.className = 'year';
+      if (key) {
+        section.id = `y${key}`;
+        const h = document.createElement('h2');
+        const name = document.createElement('span');
+        name.textContent = `${key}${unit}`;
+        const n = document.createElement('small');
+        n.textContent = `${list.length}件`;
+        h.append(name, n);
+        section.append(h);
+      }
+      // 「年」で区切ると、2024年の途中に境界が来る
+      const cut = edge ? list.indexOf(edge) : -1;
+      if (cut > 0) section.append(grid(list.slice(0, cut)), divider(), grid(list.slice(cut)));
+      else section.append(grid(list));
+      return cut === 0 ? [divider(), section] : [section];
+    }));
+    years.replaceChildren(...sorted.filter(([key]) => key).flatMap(([key, list]) => {
+      const a = document.createElement('a');
+      a.href = `#y${key}`;
+      const n = document.createElement('small');
+      n.textContent = String(list.length);
+      a.append(`${key}${unit}`, n);
+      if (!edge || !list.includes(edge)) return [a];
+      const mark = document.createElement('p');
+      mark.textContent = before(edge) ? ERA.before : ERA.after;
+      return list[0] === edge ? [mark, a] : [a, mark];
+    }));
+    count.textContent = shown.length === cards.length ? `${cards.length}件` : `${cards.length}件中 ${shown.length}件`;
+    empty.hidden = shown.length > 0;
+    const active = [s.type, s.era, s.kw, s.award, s.slides].filter(Boolean).length;
+    const badge = opener.querySelector('b')!;
+    badge.hidden = !active;
+    badge.textContent = String(active);
+
+    const params = new URLSearchParams(Object.entries(s).filter(([k, v]) => v !== DEFAULTS[k]));
+    history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
+  }
+
+  function restore() {
+    const p = new URLSearchParams(location.search);
+    for (const [k, d] of Object.entries(DEFAULTS)) {
+      const v = p.get(k) ?? d;
+      const el = form.elements.namedItem(k);
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = v === '1';
+      else if (el instanceof RadioNodeList || el instanceof HTMLInputElement) el.value = v;
+      else if (el instanceof HTMLSelectElement) { el.value = v; if (el.selectedIndex < 0) el.value = d; }
+    }
+    for (const k of ['type', 'view']) {
+      const radios = form.elements.namedItem(k) as RadioNodeList;
+      if (!radios.value) radios.value = DEFAULTS[k];
+    }
+  }
+
+  const search = form.elements.namedItem('q') as HTMLInputElement;
+  async function update() {
+    if (search.value.trim() && !index) await loadIndex();
+    render();
+  }
+  form.hidden = view.hidden = false;
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', update);
+  view.addEventListener('input', update);
+  opener.addEventListener('click', () => opener.setAttribute('aria-expanded', String(opener.getAttribute('aria-expanded') === 'false')));
+  search.addEventListener('focus', loadIndex, { once: true });
+  document.querySelector('#clear')!.addEventListener('click', () => { form.reset(); render(); search.focus(); });
+  window.addEventListener('popstate', () => { restore(); update(); });
+  restore();
+  if (location.search) update().then(() => { if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); });
+</script>

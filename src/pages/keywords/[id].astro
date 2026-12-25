@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PaperGrid from '../../components/PaperGrid.astro';
+import { library } from '../../lib/data.js';
+export async function getStaticPaths() {
+  const { keywords } = await library();
+  return keywords.filter((k: any) => k.papers.length).map((k: any) => ({ params: { id: k.id } }));
+}
+const { keywords } = await library();
+const k: any = keywords.find((x: any) => x.id === Astro.params.id);
+const together = new Map<any, number>();
+for (const p of k.papers) for (const o of p.keywords) if (o !== k) together.set(o, (together.get(o) ?? 0) + 1);
+const near = [...together].sort((a, b) => b[1] - a[1] || a[0].en.localeCompare(b[0].en)).slice(0, 12);
+---
+<Base title={k.label} crumbs={[['キーワード', '/keywords/']]}>
+  <h1>{k.label}</h1>
+  <h2><span>論文</span><small>{k.papers.length}件</small></h2>
+  <PaperGrid papers={k.papers} />
+  {near.length > 0 && <section class="related"><h2><span>一緒に使われるキーワード</span></h2><p class="chips">{near.map(([o, n]) => <a class="chip" href={o.href}>{o.label}<small>{n}件</small></a>)}</p></section>}
+</Base>

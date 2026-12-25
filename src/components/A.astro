@@ -1,0 +1,7 @@
+---
+// 別サイトと PDF へのリンクは新しいタブで開き、アイコンで示す
+import { NEW_TAB } from '../lib/embeds.js';
+const { href, ...rest } = Astro.props;
+const external = /^https?:\/\//.test(href) || /\.pdf$/i.test(href);
+---
+<a href={href} {...rest} {...(external && { target: '_blank', rel: 'noopener' })}><slot />{external && <Fragment set:html={NEW_TAB} />}</a>

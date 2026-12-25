@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Body from '../../components/Body.astro';
+import PaperGrid from '../../components/PaperGrid.astro';
+import Thumb from '../../components/Thumb.astro';
+import { library, projectFacts } from '../../lib/data.js';
+import { formatDate } from '../../lib/dates.js';
+import { shortName } from '../../lib/vocabulary.js';
+export async function getStaticPaths() {
+  const { projects } = await library();
+  return projects.map((x: any) => ({ params: { id: x.id } }));
+}
+const lib = await library();
+const x: any = lib.projects.find((y: any) => y.id === Astro.params.id);
+const { Content, headings } = await render(x.entry);
+const f = projectFacts(x, lib);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const body = x.entry.body?.trim() ?? '';
+const long = body.length > 1500; // 紹介文が短いときは、論文一覧を左の列に入れて余白を作らない
+const month = (d: string) => formatDate(d.slice(0, 7));
+---
+<Base title={x.title} image={x.thumb?.src} crumbs={[['プロジェクト', '/projects/']]}>
+  <h1>{x.title}</h1>
+  <div class="detail">
+    <div class="detail-main">
+      {x.thumb && <Image class="figure" src={x.thumb} alt={`${x.title} の代表図`} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 800px" loading="eager" />}
+      {body && <Body><Content /></Body>}
+      {!long && x.papers.length > 0 && <section class="related" id="papers"><h2><span>論文</span><small>{x.papers.length}件</small></h2><PaperGrid papers={x.papers} /></section>}
+    </div>
+
+    <aside aria-label="プロジェクトの情報">
+    <div class="side">
+      <section>
+        <h2>概要</h2>
+        <dl>
+          <dt>発表した論文</dt>
+          <dd class:list={{ hit: x.papers.length }}>{x.papers.length ? <><a href="#papers">{x.papers.length}件</a>{f.types.length > 1 ? <ul class="plain">{f.types.map((t) => <li>{t.name}<span class="n">{t.n}件</span></li>)}</ul> : `（${f.types[0].name}）`}</> : '登録された論文はまだありません'}</dd>
+          {f.first && <><dt>発表時期</dt><dd>{month(f.first)}{month(f.first) !== month(f.last) && ` 〜 ${month(f.last)}`}</dd></>}
+          {f.awards.length > 0 && <><dt>受賞</dt><dd>{f.awards.length}件</dd></>}
+        </dl>
+      </section>
+      {f.keywords.length > 0 && <section><h2>主なキーワード</h2><p class="chips">{f.keywords.map((k: any) => <a class="chip" href={k.href} title={k.label}>{shortName(k)}</a>)}</p></section>}
+      {f.awards.length > 0 && (
+        <section><h2>受賞</h2>
+          <ul class="stack">{f.awards.map((a: any) => <li class="hit"><strong>{a.name}</strong><span class="who">{[a.event ?? a.by, a.date && formatDate(a.date)].filter(Boolean).join(' / ')}</span><a href={a.paper.href}>{a.paper.title}</a></li>)}</ul>
+        </section>
+      )}
+      {f.organizations.length > 0 && <section><h2>連携機関</h2><ul class="stack">{f.organizations.map((o: any) => <li class="hit"><a href={o.href}>{o.label}</a></li>)}</ul></section>}
+      {f.related.length > 0 && <section><h2>{f.isRelated ? '関連するプロジェクト' : 'ほかのプロジェクト'}</h2><ul class="minis">{f.related.map((y: any) => <li class="hit"><Thumb item={y} width={160} /><a href={y.href}>{y.title}</a></li>)}</ul></section>}
+    </div>
+    {toc.length > 2 && <nav class="side toc" aria-labelledby="toc"><h2 id="toc">目次</h2><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}{long && x.papers.length > 0 && <li><a href="#papers">論文</a></li>}</ul></nav>}
+    </aside>
+  </div>
+  {long && x.papers.length > 0 && <section class="related" id="papers"><h2><span>論文</span><small>{x.papers.length}件</small></h2><PaperGrid papers={x.papers} /></section>}
+</Base>

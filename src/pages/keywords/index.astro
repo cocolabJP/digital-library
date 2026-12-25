@@ -1,0 +1,124 @@
+---
+import Icon from '../../components/Icon.astro';
+import Views from '../../components/Views.astro';
+import Base from '../../layouts/Base.astro';
+import { library } from '../../lib/data.js';
+import { otherNames, shortName } from '../../lib/vocabulary.js';
+const { keywords } = await library();
+const list = keywords.filter((k: any) => k.papers.length).sort((a: any, b: any) => b.papers.length - a.papers.length || a.en.localeCompare(b.en, 'en'));
+---
+<Base title="キーワード" banner="キーワード">
+  <form class="toolbar" id="kform" role="search" hidden>
+    <label class="search"><Icon name="search" /><span class="sr">キーワードを絞り込む</span><input type="search" name="q" placeholder="キーワードを絞り込む" autocomplete="off" /></label>
+    <label class="for-list">並び順 <select name="sort"><option value="n">論文の多い順</option><option value="en">英語名のABC順</option></select></label>
+    <div class="for-cloud"><Views name="lang" label="表示する言語" value="ja" options={[{ value: 'ja', label: '日本語' }, { value: 'en', label: 'English' }]} /></div>
+    <Views value="list" options={[{ value: 'list', label: 'リスト', icon: 'list' }, { value: 'cloud', label: 'ワードクラウド', icon: 'cloud' }]} />
+  </form>
+  <ul class="keyword-list" id="klist">
+    {list.map((k: any) => <li class="hit" data-n={k.papers.length} data-en={k.en} data-ja={shortName(k)} data-text={[k.label, ...k.aliases].join(' ').normalize('NFKC').toLowerCase()}><div><a href={k.href}>{shortName(k)}</a>{otherNames(k) && <p class="who">{otherNames(k)}</p>}</div><span class="n">{k.papers.length}件</span></li>)}
+  </ul>
+  <div id="cloud-view" hidden>
+    <ul class="cloud" id="cloud"></ul>
+  </div>
+  <p id="empty" class="empty" hidden>当てはまるキーワードがありません。</p>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#kform')!;
+  const list = document.querySelector<HTMLElement>('#klist')!;
+  const cloudView = document.querySelector<HTMLElement>('#cloud-view')!;
+  const cloud = document.querySelector<HTMLElement>('#cloud')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const items = [...list.children] as HTMLElement[];
+  const counts = items.map((i) => Number(i.dataset.n));
+  const [least, most] = [Math.min(...counts), Math.max(...counts)];
+  const DEFAULTS: Record<string, string> = { q: '', sort: 'n', lang: 'ja', view: 'list' };
+  const state = () => { const d = new FormData(form); return Object.fromEntries(Object.keys(DEFAULTS).map((k) => [k, String(d.get(k) ?? '').trim()])); };
+
+  // 件数に応じた字の大きさ（最小 14px）。色も件数が多いほど濃くする
+  const scale = (n: number) => (most === least ? 1 : (n - least) / (most - least));
+  const words = items.map((i) => {
+    const n = Number(i.dataset.n);
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    const link = i.querySelector('a')!;
+    a.href = link.href;
+    a.dataset.n = `${n}件`;
+    a.className = scale(n) > 0.55 ? 'high' : scale(n) > 0.2 ? 'mid' : 'low';
+    a.setAttribute('aria-label', `${i.dataset.ja}（${i.dataset.en}） ${n}件`);
+    li.append(a);
+    return { item: i, n, li, a };
+  }).sort((x, y) => y.n - x.n);
+
+  type Box = { x: number; y: number; w: number; h: number };
+  /** 大きい語から順に、中心かららせん状に空いている場所を探して置く */
+  function layout(lang: string, q: string) {
+    const shown = words.filter((w) => w.item.dataset.text!.includes(q));
+    cloud.replaceChildren(...shown.map((w) => w.li));
+    const width = cloud.clientWidth;
+    if (!width || !shown.length) { cloud.style.height = ''; return; }
+    const max = Math.min(56, Math.max(30, width / 15));
+    const flow = width < 600; // 狭い画面では、多い語から順に上から並べる
+    cloud.classList.toggle('flow', flow);
+    for (const w of shown) {
+      w.a.textContent = w.item.dataset[lang]!;
+      w.li.style.fontSize = `${(14 + (max - 14) * scale(w.n) ** 0.85).toFixed(1)}px`;
+      w.li.style.transform = '';
+    }
+    if (flow) { cloud.style.height = ''; return; }
+    const sizes = shown.map((w) => ({ w: w.li.offsetWidth, h: w.li.offsetHeight })); // 書き込みの後にまとめて測る
+    const flat = 0.3; // 横長の楕円にする比率
+    const placed: Box[] = [];
+    let top = 0;
+    let bottom = 0;
+    for (const { w, h } of sizes) {
+      const bw = Math.min(w, width);
+      for (let t = 0; ; t += 0.12 + 1.2 / (1 + t)) {
+        const r = 2.2 * t;
+        const x = Math.cos(t) * r - bw / 2;
+        const y = Math.sin(t) * r * flat - h / 2;
+        const out = x < -width / 2 || x + bw > width / 2;
+        if (out && r < 6000) continue;
+        const cx = out ? -bw / 2 : x;
+        if (placed.some((p) => cx < p.x + p.w + 12 && cx + bw + 12 > p.x && y < p.y + p.h + 3 && y + h + 3 > p.y)) continue;
+        placed.push({ x: cx, y, w: bw, h });
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y + h);
+        break;
+      }
+    }
+    shown.forEach((w, i) => { w.li.style.transform = `translate(${(placed[i].x + width / 2).toFixed(1)}px, ${(placed[i].y - top).toFixed(1)}px)`; });
+    cloud.style.height = `${Math.ceil(bottom - top)}px`;
+  }
+
+  function update() {
+    const s = state();
+    const q = s.q.normalize('NFKC').toLowerCase();
+    form.dataset.view = s.view;
+    list.hidden = s.view !== 'list';
+    cloudView.hidden = s.view !== 'cloud';
+    items.sort((a, b) => (s.sort === 'n' ? Number(b.dataset.n) - Number(a.dataset.n) : 0) || a.dataset.en!.localeCompare(b.dataset.en!, 'en'));
+    for (const i of items) i.hidden = !i.dataset.text!.includes(q);
+    list.append(...items);
+    empty.hidden = items.some((i) => !i.hidden);
+    if (s.view === 'cloud') layout(s.lang, q);
+    const params = new URLSearchParams(Object.entries(s).filter(([k, v]) => v !== DEFAULTS[k]));
+    history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
+  }
+
+  const p = new URLSearchParams(location.search);
+  for (const [k, d] of Object.entries(DEFAULTS)) {
+    const el = form.elements.namedItem(k) as RadioNodeList | HTMLInputElement | HTMLSelectElement;
+    el.value = p.get(k) ?? d;
+    if (!el.value) el.value = d;
+  }
+  form.hidden = false;
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', update);
+  update();
+  // 書体の読み込みや画面幅の変更で字幅が変わったら並べ直す
+  const again = () => { if (!cloudView.hidden) { const s = state(); layout(s.lang, s.q.normalize('NFKC').toLowerCase()); } };
+  document.fonts?.ready.then(again);
+  document.fonts?.addEventListener('loadingdone', again);
+  let width = 0;
+  new ResizeObserver(() => { if (cloudView.clientWidth !== width) { width = cloudView.clientWidth; again(); } }).observe(cloudView);
+</script>

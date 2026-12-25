@@ -1,0 +1,112 @@
+# 共同研究・連携機関
+
+- id: code-for-ikoma
+  en: Code for Ikoma
+  ja: コードフォー生駒
+  url: https://code4ikoma.org/
+  image: ./images/organization-code-for-ikoma.webp
+- id: dfki
+  en: DFKI
+  ja: ドイツ人工知能研究センター
+  image: ./images/organization-dfki.webp
+- id: future-university-hakodate
+  en: Future University Hakodate
+  ja: はこだて未来大学
+- id: globeride
+  en: GLOBERIDE
+  ja: グローブライド
+- id: ikoma-city
+  en: Ikoma City
+  ja: 生駒市
+  url: https://www.city.ikoma.lg.jp/
+  image: ./images/organization-ikoma-city.webp
+- id: kawakami
+  en: KAWAKAMI
+  ja: 株式会社カワカミ
+  image: ./images/organization-kawakami.webp
+- id: kobe-university
+  en: Kobe University
+  ja: 神戸大学
+- id: kyoto-tachibana-university
+  en: Kyoto Tachibana University
+  ja: 京都橘大学
+  image: ./images/organization-kyoto-tachibana-university.webp
+- id: kyushu-university
+  en: Kyushu University
+  ja: 九州大学
+  url: https://www.kyushu-u.ac.jp/ja/
+  links:
+    - label: 人間情報システム研究グループ
+      url: https://app.ait.kyushu-u.ac.jp/
+  image: ./images/organization-kyushu-university.webp
+- id: local-media-labs
+  en: Local Media Labs
+  ja: ローカルメディアラボ
+  image: ./images/organization-local-media-labs.webp
+- id: ly-corp
+  en: LY Corp.
+  ja: LINEヤフー株式会社
+  image: ./images/organization-ly-corp.webp
+- id: naist
+  en: NAIST
+  ja: 奈良先端科学技術大学院大学
+  url: https://www.naist.jp/
+  links:
+    - label: ユビキタスコンピューティングシステム研究室
+      url: http://ubi-lab.naist.jp/
+  image: ./images/organization-naist.webp
+- id: nec-corp
+  en: NEC Corp.
+  ja: 日本電気株式会社
+  image: ./images/organization-nec-corp.webp
+- id: notre-dame-seishin-university
+  en: Notre Dame Seishin University
+  ja: ノートルダム清心女子大学
+  image: ./images/organization-notre-dame-seishin-university.webp
+- id: ohara-house-katalyzer
+  en: Ohara House Katalyzer
+  ja: 語らい座大原本邸
+  url: https://www.oharahontei.jp/
+  image: ./images/organization-ohara-house-katalyzer.webp
+- id: okayama-prefectural-kurashiki-seiryo-senior-high-school
+  en: Okayama Prefectural Kurashiki Seiryo Senior High School
+  ja: 県立倉敷青陵高校
+  url: https://www.seiryo.okayama-c.ed.jp/wp/
+  image: ./images/organization-okayama-prefectural-kurashiki-seiryo-senior-high-school.webp
+- id: okayama-sozan-junior-high-school
+  en: Okayama Sozan Junior High School
+  ja: 岡山県立岡山操山中学校
+  image: ./images/organization-okayama-sozan-junior-high-school.webp
+- id: osaka-university
+  en: Osaka University
+  ja: 大阪大学
+- id: people-software-corporation
+  en: People Software Corporation
+  ja: ピープルソフトウェア株式会社
+  image: ./images/organization-people-software-corporation.webp
+- id: ritsumeikan-univ
+  en: Ritsumeikan Univ.
+  ja: 立命館大学
+- id: saga-city
+  en: Saga City
+  ja: 佐賀市
+  image: ./images/organization-saga-city.webp
+- id: softbank
+  en: Softbank
+  ja: ソフトバンク
+- id: stroly
+  en: Stroly
+  ja: ストローリー
+  image: ./images/organization-stroly.webp
+- id: ulm-university
+  en: Ulm University
+  ja: Universität Ulm, ウルム大学
+  image: ./images/organization-ulm-university.webp
+- id: yomiuri-telecasting-corp
+  en: Yomiuri Telecasting Corp.
+  ja: ytv, 読売テレビ放送株式会社
+  image: ./images/organization-yomiuri-telecasting-corp.webp
+- id: chiiki-joho-kyoso-center
+  en: 一般社団法人地域情報共創センター
+- id: hokkaido-information-university
+  en: 北海道情報大学

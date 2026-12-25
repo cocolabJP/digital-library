@@ -1,0 +1,11 @@
+---
+// 表示形式の切り替え（アイコン付きのボタン）
+import Icon from './Icon.astro';
+const { options, form, value, label = '表示形式', name = 'view' } = Astro.props;
+---
+<fieldset class="views" form={form}>
+  <legend class="sr">{label}</legend>
+  {options.map((o: any) => (
+    <label><input type="radio" name={name} value={o.value} form={form} checked={o.value === value} /><span>{o.icon && <Icon name={o.icon} />}{o.label}</span></label>
+  ))}
+</fieldset>

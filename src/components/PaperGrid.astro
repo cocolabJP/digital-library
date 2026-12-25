@@ -1,0 +1,5 @@
+---
+import PaperCard from './PaperCard.astro';
+const { papers } = Astro.props;
+---
+<ul class="cards">{papers.map((p: any) => <PaperCard paper={p} />)}</ul>

@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import A from '../components/A.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../lib/data.js';
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  /** 一覧ページの見出し帯。false なら出さない（詳細ページは各自で h1 を置く） */
+  banner?: string;
+  crumbs?: [name: string, path: string][];
+}
+const { title, description = '岡山大学コンヴィヴィアルコンピューティング研究室（cocolab）の研究業績をまとめるデジタルライブラリです。', image, banner, crumbs } = Astro.props;
+const SITE = 'Cocolab Digital Library';
+// メンバー・連携機関のページはメニューに出さず、論文・受賞・統計の各ページから開く
+const nav = [['/', '論文'], ['/keywords/', 'キーワード'], ['/projects/', 'プロジェクト'], ['/awards/', '受賞'], ['/stats/', '統計']];
+const here = Astro.url.pathname;
+const current = (p: string) => (p === '/' ? here === href('/') || here.startsWith(href('/papers/')) : here.startsWith(href(p)));
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${SITE}` : SITE}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? SITE} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={title ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE} />
+    {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {Astro.site && <link rel="canonical" href={new URL(here, Astro.site)} />}
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href={href('/')}><img src={href('/logo.png')} alt={SITE} width="121" height="46" /></a>
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><Icon name="menu" /><Icon name="close" />メニュー</button>
+        <nav id="site-nav" aria-label="メイン">
+          {nav.map(([p, name]) => <a href={href(p)} aria-current={current(p) ? 'page' : undefined}>{name}</a>)}
+        </nav>
+      </div>
+    </header>
+    {crumbs && (
+      <nav class="breadcrumb" aria-label="現在位置">
+        <ol>
+          {crumbs[0]?.[1] !== '/' && <li><a href={href('/')}>論文</a></li>}
+          {crumbs.map(([name, path]) => <li><a href={href(path)}>{name}</a></li>)}
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+    )}
+    <main id="main">
+      {banner && <header class="banner"><h1>{banner}</h1></header>}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="panel">
+        <ul class="footer-nav">{nav.map(([p, name]) => <li><a href={href(p)}>{name}</a></li>)}</ul>
+        <ul class="footer-nav sub">
+          <li><A href="https://cocolab.jp/">研究室サイト</A></li>
+          <li><A href="https://x.com/cocolabJP">X（@cocolabJP）</A></li>
+          <li><a href={href('/publications.bib')}>全論文の BibTeX</a></li>
+          <li><a href={href('/papers.json')}>全論文の JSON</a></li>
+        </ul>
+        <img src={href('/logo-footer.png')} alt="Convivial Computing Laboratory" width="320" height="130" loading="lazy" />
+      </div>
+      <p>岡山大学 コンヴィヴィアルコンピューティング研究室（cocolab）</p>
+    </footer>
+  </body>
+</html>
+<script>
+  // 画面が狭いときのメニュー。ヘッダーの高さを変えずに、下へ重ねて開く
+  const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+  const nav = document.querySelector<HTMLElement>('#site-nav')!;
+  const toggle = (open: boolean) => { button.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };
+  button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (!button.contains(t) && (!nav.contains(t) || t.closest('a'))) toggle(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); button.focus(); } });
+</script>

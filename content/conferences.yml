@@ -1,0 +1,739 @@
+# 会議・研究会
+# id: 論文の conferences に書く名前 / series: 会議シリーズ名 / start・end: 会期（YYYY-MM-DD または YYYY-MM） / place: 開催地
+
+- id: ABC2027
+  series: ABC
+- id: WISS2026
+  start: 2026-12
+- id: HCI220
+  series: IPSJ SIG-HCI（情報処理学会ヒューマンコンピュータインタラクション研究会）
+  start: 2026-11
+- id: MobiQuitous2026
+  start: 2026-11
+- id: UbiComp2026
+  start: 2026-10-11
+- id: 2026年度情報処理学会関西支部支部大会
+  start: 2026-09
+- id: DPS208
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  start: 2026-09
+- id: SNPD2026
+  start: 2026-08
+- id: HCII2026
+  start: 2026-07
+- id: DCOSS-IoT2026
+  start: 2026-06-22
+- id: NL268
+  series: IPSJ SIG-NL（情報処理学会自然言語処理研究会）
+  start: 2026-06
+- id: MBL119
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2026-05
+- id: DPS207
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  start: 2026-05
+- id: SeMI202605
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2026-05
+- id: Interaction2026
+  name: 第30回情報処理学会シンポジウム「インタラクション2026」
+  start: 2026-03-03
+  end: 2026-03-05
+  place: 東京都
+- id: PT2026
+  start: 2026-03
+- id: PPT2026
+  start: 2026-03
+- id: BTIW03
+  start: 2026-03
+- id: SIG-SAI55
+  series: SIG-SAI（人工知能学会社会におけるAI研究会）
+  start: 2026-03
+- id: SeMI202601
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  name: 電子情報通信学会センサネットワークとモバイルインテリジェンス研究会
+  start: 2026-01-22
+  end: 2026-01-23
+  place: 大分県
+- id: ICDCN2026
+  name: the 27th International Conference on Distributed Computing and Networking
+  start: 2026-01-06
+  end: 2026-01-09
+  place: Nara, Japan
+- id: FIT2026
+  name: 第25回情報科学技術フォーラム
+  start: 2026-09-02
+  end: 2026-09-04
+  place: 福岡県北九州市
+  url: https://www.ipsj.or.jp/event/fit/fit2026/
+- id: 14th IJNLP & 4th AACL
+  name: the 14th International Joint Conference on Natural Language Processing and the 4th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics
+  start: 2025-12-20
+  end: 2025-12-24
+  place: Mumbai, India
+- id: AIoT2025
+  name: IEEE Annual Congress on Artificial Intelligence of Things
+  start: 2025-12-03
+  end: 2025-12-05
+  place: Osaka, Japan
+- id: WISS2025
+  start: 2025-12
+- id: DPSWS2025
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  start: 2025-11
+- id: ICMU2025
+  series: ICMU
+  name: The 15th International Conference on Mobile Computing and Ubiquitous Networking
+  start: 2025-09-10
+  end: 2025-09-12
+  place: Busan, Korea
+- id: 2025年度情報処理学会関西支部支部大会
+  start: 2025-09
+- id: UBI87
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2025-09
+- id: IE2025
+  series: IE
+  start: 2025-06-23
+  url: https://www.ie2025.fraunhofer.de/
+- id: HCII2025
+  series: HCII
+  name: 27th International Conference on Human-Computer Interaction
+  start: 2025-06-22
+  end: 2025-06-27
+  place: Gothenburg, Sweden
+- id: SeMI202505
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2025-05
+- id: UBI86
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2025-05
+- id: MBL115
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2025-05
+- id: DPS203
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  start: 2025-05
+- id: ITS101
+  series: IPSJ SIG-ITS（情報処理学会高度交通システムとスマートコミュニティ研究会）
+  start: 2025-05
+- id: CHI2025
+  series: CHI
+  start: 2025-04-26
+  url: https://chi2025.acm.org/
+- id: IMIP2025
+  start: 2025-04
+- id: PerCom2025
+  series: PerCom
+  start: 2025-03-17
+- id: NLP2025
+  start: 2025-03
+- id: DEIM2025
+  start: 2025-03
+- id: BTI09
+  series: BTI（AIoT行動変容学会）
+  start: 2025-03
+- id: Japan UBI Symposium 2025
+  start: 2025-02
+- id: ICCE2025
+  series: ICCE
+  start: 2025-01-11
+- id: BTI08
+  series: BTI（AIoT行動変容学会）
+  start: 2024-12
+- id: HAI2024
+  series: HAI
+  start: 2024-11-24
+- id: ICMI2024
+  series: ICMI
+  start: 2024-11-04
+- id: CNWS2024
+  start: 2024-11
+- id: DPSWS2024
+  start: 2024-10
+- id: 2024年度情報処理学会関西支部支部大会
+  start: 2024-09
+- id: SmartComp2024
+  series: SmartComp
+  start: 2024-06-29
+  url: https://smartcomp.w.waseda.jp/
+- id: BTI03
+  series: BTI（AIoT行動変容学会）
+  start: 2023-03
+- id: ABC2026
+  series: ABC
+  start: 2026-03-09
+  end: 2026-03-12
+  place: Hakodate, Japan
+- id: ABC2025
+  series: ABC
+  start: 2025-04-21
+  end: 2025-04-25
+  place: Al Ain, United Arab Emirates
+- id: ABC2023
+  series: ABC
+  start: 2023-09-07
+  end: 2023-09-09
+  place: Kaiserslautern, Germany
+- id: UbiComp2023
+  series: UbiComp/ISWC
+  start: 2023-10-08
+  end: 2023-10-12
+  place: Cancún, Mexico
+  url: https://www.ubicomp.org/ubicomp-iswc-2023/
+  image: ./images/conference-ubicomp2023.webp
+
+# 教員のサイトと researchmap から追加した会議（新しい順）
+
+- id: DICOMO2024
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2024-06
+  place: 岩手県花巻市
+- id: EACL2024
+  name: "Findings of the Association for Computational Linguistics: EACL 2024"
+  start: 2024-03-17
+  end: 2024-03-22
+- id: PerCom2024
+  series: PerCom
+  name: "2024 IEEE International Conference on Pervasive Computing and Communications Workshops and other Affiliated Events"
+  start: 2024-03-11
+  end: 2024-03-15
+  place: Biarritz, France
+- id: DPS198
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  start: 2024-03
+  place: 千葉県習志野市
+- id: WSSIT2024
+  series: WSSIT（社会システムと情報技術研究ウィーク）
+  start: 2024-03
+  place: 北海道虻田郡
+- id: SIG-SAI49
+  series: SIG-SAI（人工知能学会社会におけるAI研究会）
+  start: 2024-03
+  place: 北海道虻田郡
+- id: BCSS19
+  series: BCSS（行動変容と社会システム研究会）
+  start: 2024-03
+  place: 北海道虻田郡
+- id: SeMI202403
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2024-03
+  place: 福岡県福岡市
+- id: ISS30
+  series: ISS（社会情報システム学シンポジウム）
+  start: 2024-02
+  place: 東京都調布市
+- id: HCI206
+  series: IPSJ SIG-HCI（情報処理学会ヒューマンコンピュータインタラクション研究会）
+  start: 2024-01
+  place: 沖縄県那覇市
+- id: AXIES2023
+  name: 大学ICT推進協議会 2023年度年次大会
+  start: 2023-12
+  place: 愛知県名古屋市
+- id: WISS2023
+  name: 第31回インタラクティブシステムとソフトウェアに関するワークショップ
+  start: 2023-12
+  place: 山梨県北杜市
+- id: ICMU2023
+  series: ICMU
+  name: The 14th International Conference on Mobile Computing and Ubiquitous Networking
+  start: 2023-11-29
+  end: 2023-12-01
+  place: Kyoto, Japan
+- id: IoT2023
+  name: The 13th International Conference on the Internet of Things
+  start: 2023-11-07
+  end: 2023-11-10
+  place: Nagoya, Japan
+- id: CNWS2023
+  start: 2023-11
+  place: 群馬県吾妻郡
+- id: MBL109
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2023-11
+  place: 福井県大野市
+- id: GCCE2023
+  name: The 12th Global Conference on Consumer Electronics
+  start: 2023-10-10
+  end: 2023-10-13
+  place: Nara, Japan
+- id: DPSWS2023
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  name: 第31回マルチメディア通信と分散処理ワークショップ
+  start: 2023-10
+  place: 富山県高岡市
+- id: SIGDIAL2023
+  name: The 24th Meeting of the Special Interest Group on Discourse and Dialogue
+  start: 2023-09-11
+  end: 2023-09-15
+- id: UBI79
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2023-09
+  place: 長崎県長崎市
+- id: MBL108
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2023-09
+  place: 長崎県長崎市
+- id: "2023年度情報処理学会関西支部支部大会"
+  start: 2023-09
+  place: オンライン
+- id: "2023年度日本建築学会大会"
+  start: 2023-09
+  place: 京都府京都市
+- id: YANS2023
+  name: NLP若手の会（YANS）第18回シンポジウム
+  start: 2023-08
+  place: 東京都台東区
+- id: EMBC2023
+  name: The 45th Annual International Conference of the IEEE Engineering in Medicine and Biology Society
+  start: 2023-07-24
+  end: 2023-07-27
+  place: Sydney, Australia
+- id: HCII2023
+  series: HCII
+  name: The 25th International Conference on Human-Computer Interaction
+  start: 2023-07-23
+  end: 2023-07-28
+- id: DICOMO2023
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2023-07
+  place: 富山県富山市
+- id: SeMI202305
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2023-05
+  place: 沖縄県国頭郡
+- id: SIGCSE2023
+  name: The 54th ACM Technical Symposium on Computer Science Education
+  start: 2023-03-15
+  end: 2023-03-18
+  place: Toronto, Canada
+- id: PerCom2023
+  series: PerCom
+  name: The 21st International Conference on Pervasive Computing and Communications Workshops
+  start: 2023-03-13
+  end: 2023-03-17
+  place: Atlanta, GA, USA
+- id: NLP2023
+  name: 言語処理学会第29回年次大会
+  start: 2023-03
+  place: 沖縄県宜野湾市
+- id: SIG-SAI46
+  series: SIG-SAI（人工知能学会社会におけるAI研究会）
+  start: 2023-03
+  place: 北海道虻田郡
+- id: WSSIT2023
+  series: WSSIT（社会システムと情報技術研究ウィーク）
+  start: 2023-03
+  place: 北海道虻田郡
+- id: SeMI202303
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2023-03
+  place: 愛知県名古屋市
+- id: DEIM2023
+  start: 2023-03
+  place: オンライン
+- id: ISS29
+  series: ISS（社会情報システム学シンポジウム）
+  start: 2023-01
+  place: 沖縄県石垣市
+- id: IoT2022
+  name: The 12th International Conference on the Internet of Things
+  start: 2022-11-07
+  end: 2022-11-10
+  place: Delft, Netherlands
+- id: BTI02
+  series: BTI（AIoT行動変容学会）
+  start: 2022-11
+  place: 奈良県奈良市
+- id: ACD2022
+  name: The 8th Asian Congress of Dietetics
+  start: 2022-10-19
+  end: 2022-10-21
+- id: GCCE2022
+  name: IEEE 11th Global Conference on Consumer Electronics
+  start: 2022-10-18
+  end: 2022-10-21
+  place: Osaka, Japan
+- id: DPSWS2022
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  name: 第30回マルチメディア通信と分散処理ワークショップ
+  start: 2022-10
+  place: 鳥取県米子市
+- id: UbiComp2022
+  series: UbiComp/ISWC
+  start: 2022-09
+  place: Cambridge, United Kingdom
+- id: "2022年度情報処理学会関西支部支部大会"
+  start: 2022-09
+  place: オンライン
+- id: "2022年度日本建築学会大会"
+  start: 2022-09
+  place: 北海道札幌市
+- id: SmartData2022
+  name: The 8th IEEE International Conference on Smart Data
+  start: 2022-08-22
+  end: 2022-08-25
+  place: Espoo, Finland
+- id: DICOMO2022
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2022-07
+  place: オンライン
+- id: IE2022
+  series: IE
+  start: 2022-06
+- id: JSAI2022
+  name: 人工知能学会全国大会（第36回）
+  start: 2022-06
+  place: 京都府京都市
+- id: CPHS2022
+  name: The 2nd International Workshop on Cyber-Physical-Human System Design and Implementation
+  start: 2022-05-03
+  end: 2022-05-06
+  place: Milan, Italy
+- id: DI-CPS2022
+  name: The 2nd Workshop on Data-Driven and Intelligent Cyber-Physical Systems for Smart Cities
+  start: 2022-05-03
+  end: 2022-05-06
+  place: Milan, Italy
+- id: SeMI202205
+  series: IEICE SeMI（電子情報通信学会センサネットワークとモバイルインテリジェンス研究専門委員会）
+  start: 2022-05
+  place: 沖縄県中頭郡
+- id: BTI01
+  series: BTI（AIoT行動変容学会）
+  start: 2022-04
+  place: 東京都渋谷区
+- id: PT2022
+  start: 2022-03
+- id: BCSS15
+  series: BCSS（行動変容と社会システム研究会）
+  start: 2022-03
+  place: 北海道虻田郡
+- id: WSSIT2022
+  series: WSSIT（社会システムと情報技術研究ウィーク）
+  start: 2022-03
+  place: 北海道虻田郡
+- id: SIG-SAI43
+  series: SIG-SAI（人工知能学会社会におけるAI研究会）
+  start: 2022-03
+  place: 北海道虻田郡
+- id: ICS206
+  series: IPSJ SIG-ICS（情報処理学会知能システム研究会）
+  start: 2022-03
+  place: 北海道虻田郡
+- id: DEIM2022
+  start: 2022-03
+  place: オンライン
+- id: ISS28
+  series: ISS（社会情報システム学シンポジウム）
+  start: 2022-01
+  place: オンライン
+- id: 第20回日本栄養改善学会近畿支部会学術総会
+  start: 2021-12
+- id: ICMU2021
+  series: ICMU
+  name: The 13th International Conference on Mobile Computing and Ubiquitous Networking
+  start: 2021-11-17
+  end: 2021-11-19
+  place: Tokyo, Japan
+- id: MobiQuitous2021
+  name: "The 18th EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services"
+  start: 2021-11-08
+  end: 2021-11-11
+  place: Online
+- id: DPSWS2021
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  name: 第29回マルチメディア通信と分散処理ワークショップ
+  start: 2021-10
+  place: 鹿児島県霧島市
+- id: 第64回秋季日本歯周病学会学術大会
+  start: 2021-10
+  place: オンライン
+- id: UbiComp2021
+  series: UbiComp/ISWC
+  name: The 2021 ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  start: 2021-09-21
+  end: 2021-09-26
+  place: Online
+- id: "2021年度情報処理学会関西支部支部大会"
+  start: 2021-09
+  place: オンライン
+- id: "2021年度日本建築学会大会"
+  start: 2021-09
+- id: DICOMO2021
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2021-07
+  place: オンライン
+- id: PerCom2021
+  series: PerCom
+  name: "2021 IEEE International Conference on Pervasive Computing and Communications Workshops"
+  start: 2021-03-22
+  end: 2021-03-26
+  place: Kassel, Germany
+- id: Interaction2021
+  start: 2021-03
+  place: オンライン
+- id: WSSIT2021
+  series: WSSIT（社会システムと情報技術研究ウィーク）
+  start: 2021-03
+  place: 北海道虻田郡
+- id: BCSS13
+  series: BCSS（行動変容と社会システム研究会）
+  start: 2021-03
+  place: 北海道虻田郡
+- id: DEIM2021
+  start: 2021-03
+  place: オンライン
+- id: ISS27
+  series: ISS（社会情報システム学シンポジウム）
+  start: 2021-01
+  place: オンライン
+- id: MobiQuitous2020
+  name: "17th EAI International Conference on Mobile and Ubiquitous Systems: Computing, Networking and Services"
+  start: 2020-12-07
+  end: 2020-12-09
+  place: Darmstadt, Germany
+- id: 観光情報学会第21回研究発表会
+  start: 2020-12
+  place: オンライン
+- id: UWW2020
+  name: Ubiquitous Wearable Workshop 2020
+  start: 2020-12
+  place: 兵庫県神戸市
+- id: 第18回ITSシンポジウム2020
+  start: 2020-12
+  place: オンライン
+- id: SenSys2020
+  name: The 18th ACM Conference on Embedded Networked Sensor Systems
+  start: 2020-11-16
+  end: 2020-11-19
+  place: Online
+- id: MBL97
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2020-11
+  place: オンライン
+- id: SIG-SAI39
+  series: SIG-SAI（人工知能学会社会におけるAI研究会）
+  start: 2020-11
+  place: オンライン
+- id: JSNET2020
+  name: 第36回日本脳神経血管内治療学会学術総会
+  start: 2020-11
+  place: オンライン
+- id: DPSWS2020
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  name: 第28回マルチメディア通信と分散処理ワークショップ
+  start: 2020-11
+  place: 静岡県伊東市
+- id: "2020年度情報処理学会関西支部支部大会"
+  start: 2020-09
+  place: オンライン
+- id: "2020年度日本建築学会大会"
+  start: 2020-09
+  place: オンライン
+- id: ABC2020
+  series: ABC
+  name: "2nd International Conference on Activity and Behavior Computing"
+  start: 2020-08-26
+  end: 2020-08-29
+- id: IVPR2020
+  name: "4th International Conference on Imaging, Vision & Pattern Recognition"
+  start: 2020-08-26
+  end: 2020-08-29
+  place: Kitakyushu, Japan
+- id: DICOMO2020
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2020-06
+  place: オンライン
+- id: LREC2020
+  name: The 12th International Conference on Language Resources and Evaluation
+  start: 2020-05-11
+  end: 2020-05-16
+  place: Marseille, France
+- id: PT2020
+  start: 2020-04-20
+  end: 2020-04-23
+  place: Aalborg, Denmark
+- id: PerCom2020
+  series: PerCom
+  name: "2020 IEEE International Conference on Pervasive Computing and Communications Workshops"
+  start: 2020-03-23
+  end: 2020-03-27
+  place: Online
+- id: 情報処理学会第82回全国大会
+  start: 2020-03
+  place: 石川県金沢市
+- id: UBI65
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2020-03
+  place: 愛知県名古屋市
+- id: HCI186
+  series: IPSJ SIG-HCI（情報処理学会ヒューマンコンピュータインタラクション研究会）
+  start: 2020-01
+  place: 沖縄県石垣市
+- id: ICCE2019（Computers in Education）
+  name: "27th International Conference on Computers in Education"
+  start: 2019-12-04
+  end: 2019-12-06
+  place: Kenting, Taiwan
+- id: MBL93
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2019-11
+  place: 奈良県生駒市
+- id: 令和元年度海洋理工学会秋季大会
+  start: 2019-11
+  place: 京都府京都市
+- id: UbiComp2019
+  series: UbiComp/ISWC
+  name: The 2019 ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  start: 2019-09
+  place: London, United Kingdom
+- id: "2019年度情報処理学会関西支部支部大会"
+  start: 2019-09
+  place: 大阪府大阪市
+- id: MBL92
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2019-08
+  place: 神奈川県三浦郡
+- id: DICOMO2019
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2019-07
+  place: 福島県郡山市
+- id: MBL91
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2019-05
+  place: 鹿児島県奄美市
+- id: PerCom2019
+  series: PerCom
+  name: "2019 IEEE International Conference on Pervasive Computing and Communications Workshops"
+  start: 2019-03-11
+  end: 2019-03-15
+  place: Kyoto, Japan
+- id: MBL90
+  series: IPSJ SIG-MBL（情報処理学会モバイルコンピューティングと新社会システム研究会）
+  start: 2019-03
+  place: 東京都目黒区
+- id: UBI60
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2018-12
+  place: 兵庫県淡路市
+- id: UbiComp2018
+  series: UbiComp/ISWC
+  name: The 2018 ACM International Joint Conference and 2018 International Symposium on Pervasive and Ubiquitous Computing and Wearable Computers
+  start: 2018-10
+  place: Singapore, Singapore
+- id: DICOMO2018
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2018-07
+  place: 福井県あわら市
+- id: IWSSS2018
+  name: The Third International Workshop on Smart Sensing Systems
+  start: 2018-06-25
+  end: 2018-06-28
+  place: Roma, Italy
+- id: SmartComp2018
+  series: SmartComp
+  name: The Fourth IEEE Conference on Smart Computing
+  start: 2018-06-18
+  end: 2018-06-20
+  place: Sicily, Italy
+- id: IWSDS2018
+  name: The Ninth International Workshop on Spoken Dialog System Technology
+  start: 2018-05-14
+  end: 2018-05-16
+  place: Singapore, Singapore
+- id: HPB201802
+  series: IEICE HPB（電子情報通信学会ヒューマンプローブ研究会）
+  start: 2018-02
+  place: 東京都足立区
+- id: IWSSS2017
+  name: The Second International Workshop on Smart Sensing Systems
+  start: 2017-08-07
+  end: 2017-08-08
+  place: Oulu, Finland
+- id: DICOMO2017
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2017-06
+  place: 北海道札幌市
+- id: ITS68
+  series: IPSJ SIG-ITS（情報処理学会高度交通システムとスマートコミュニティ研究会）
+  start: 2017-03
+  place: 北海道函館市
+- id: BCSS03
+  series: BCSS（行動変容と社会システム研究会）
+  start: 2017-03
+  place: 北海道虻田郡
+- id: WSSIT2017
+  series: WSSIT（社会システムと情報技術研究ウィーク）
+  start: 2017-03
+  place: 北海道虻田郡
+- id: ICMU2016
+  series: ICMU
+  name: The 9th International Conference on Mobile Computing and Ubiquitous Networking
+  start: 2016-10-04
+  end: 2016-10-06
+  place: Kaiserslautern, Germany
+- id: DICOMO2016
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2016-07
+  place: 三重県鳥羽市
+- id: MobiSys2016
+  name: The 14th Annual International Conference on Mobile Systems, Applications, and Services
+  start: 2016-06-23
+  end: 2016-06-30
+  place: Singapore, Singapore
+- id: HCGシンポジウム2015
+  start: 2015-12
+  place: 富山県富山市
+- id: DPSWS2015
+  series: IPSJ SIG-DPS（情報処理学会マルチメディア通信と分散処理研究会）
+  name: 第23回マルチメディア通信と分散処理ワークショップ
+  start: 2015-10
+  place: 長崎県雲仙市
+- id: CPSY201510
+  name: 電子情報通信学会コンピュータシステム研究会
+  start: 2015-10
+  place: 千葉県千葉市
+- id: UbiComp2015
+  series: UbiComp/ISWC
+  name: The 2015 ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  start: 2015-09-07
+  end: 2015-09-11
+  place: Osaka, Japan
+- id: HPB201506
+  series: IEICE HPB（電子情報通信学会ヒューマンプローブ研究会）
+  start: 2015-06
+  place: 静岡県熱海市
+- id: Interaction2015
+  start: 2015-03
+  place: 東京都江東区
+- id: UBI45
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2015-03
+  place: 東京都江東区
+- id: UbiComp2014
+  series: UbiComp/ISWC
+  name: The 2014 ACM International Joint Conference on Pervasive and Ubiquitous Computing
+  start: 2014-09-13
+  end: 2014-09-17
+  place: Seattle, WA, USA
+- id: DICOMO2014
+  series: DICOMO（マルチメディア、分散、協調とモバイルシンポジウム）
+  start: 2014-07
+  place: 新潟県新発田市
+- id: ISTS2013
+  name: "3rd International Symposium on Technology for Sustainability"
+  start: 2013-11
+  place: Hong Kong, China
+- id: UBI37
+  series: IPSJ SIG-UBI（情報処理学会ユビキタスコンピューティングシステム研究会）
+  start: 2013-03
+  place: 東京都目黒区
+- id: 平成24年度高専卒業研究発表会
+  name: 電気学会関西支部 平成24年度 高専卒業研究発表会
+  start: 2013-03
+  place: 大阪府大阪市
+- id: "2012年度情報処理学会関西支部支部大会"
+  start: 2012-09
+  place: 大阪府大阪市

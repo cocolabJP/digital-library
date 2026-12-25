@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { library } from '../../lib/data.js';
+const { projects } = await library();
+// 直近の論文があるプロジェクトから並べる
+const list = projects.sort((a: any, b: any) => (b.papers[0]?.date ?? '').localeCompare(a.papers[0]?.date ?? '') || a.title.localeCompare(b.title));
+---
+<Base title="プロジェクト" banner="プロジェクト">
+  <ul class="cards projects">
+    {list.map((x: any) => <ProjectCard project={x} />)}
+  </ul>
+</Base>

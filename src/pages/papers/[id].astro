@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import A from '../../components/A.astro';
+import Icon from '../../components/Icon.astro';
+import Body from '../../components/Body.astro';
+import PaperCard from '../../components/PaperCard.astro';
+import { STATUS, TYPES, citation, href, library, related } from '../../lib/data.js';
+import { formatDate } from '../../lib/dates.js';
+import { dateName } from '../../lib/types.js';
+import { embedHtml, resolveEmbed } from '../../lib/embeds.js';
+
+export async function getStaticPaths() {
+  const { papers } = await library();
+  return papers.map((p: any) => ({ params: { id: p.id }, props: { id: p.id } }));
+}
+const { papers } = await library();
+const p: any = papers.find((x: any) => x.id === Astro.props.id);
+const { Content } = await render(p.entry);
+const cite = citation(p);
+const plain = cite.before + cite.title + cite.after;
+const slides = await Promise.all(p.slides.map(async (s: any) => {
+  const e = await resolveEmbed(s.url);
+  if (!e) throw new Error(`content/papers/${p.id}.md: slides の「${s.url}」は埋め込みに対応していない URL です。共有サービスの「埋め込みコード」をそのまま貼ることもできます。`);
+  return embedHtml(e, { title: s.title, url: href });
+}));
+const near = related(p, papers);
+const abstract = (p.entry.body ?? '').replace(/^#+ .*$/gm, '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 150);
+const label = (url: string) => (/^https?:/.test(url) ? url : href(url));
+---
+<Base title={p.title} description={abstract || plain} image={p.thumb?.src} crumbs={[['論文', '/']]}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={p.title} />
+    {p.authors.map((a: string) => <meta name="citation_author" content={a} />)}
+    <meta name="citation_publication_date" content={p.date.replaceAll('-', '/')} />
+    {p.venue && <meta name={p.type.includes('journal') ? 'citation_journal_title' : 'citation_conference_title'} content={p.venue} />}
+    {p.doi && <meta name="citation_doi" content={p.doi} />}
+    {p.pdf && <meta name="citation_pdf_url" content={p.pdf} />}
+  </Fragment>
+
+  <article>
+    <header class="paper-head">
+      <p class="tags">
+        {p.type.map((t: keyof typeof TYPES) => <a class="tag" href={href(`/?type=${t}`)}>{TYPES[t]}</a>)}
+        {p.status && <span class={`tag ${p.status}`}>{STATUS[p.status as keyof typeof STATUS]}</span>}
+        {p.awards.map((a: any) => <span class="tag award">{a.name}</span>)}
+        {p.draft && <span class="tag draft">下書き（公開されません）</span>}
+      </p>
+      <h1>{p.title}</h1>
+      <p class="authors">{p.people.map(({ name, member }: any) => <a href={member?.page ? member.href : href(`/?q=${encodeURIComponent(name)}`)}>{name}</a>)}</p>
+      <p class="actions">
+        {p.pdf && <A class="button primary" href={label(p.pdf)}>PDF</A>}
+        {p.doi && <A class="button" href={`https://doi.org/${p.doi}`}>DOI</A>}
+        {p.links.map((l: any) => <A class="button" href={label(l.url)}>{l.label}</A>)}
+        {slides.length > 0 && <a class="button" href="#slides">スライド</a>}
+      </p>
+    </header>
+
+    <div class="detail">
+      <div class="detail-main">
+        {p.image && <Image class="figure" src={p.image} alt={`${p.title} の代表図`} width={1200} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 800px" quality={80} loading="eager" />}
+        <Body><Content /></Body>
+        {slides.length > 0 && <section class="prose" id="slides"><h2>スライド</h2><Fragment set:html={slides.join('')} /></section>}
+        <section class="prose">
+          <h2>引用</h2>
+          <p class="cite" id="cite">{cite.before}<strong>{cite.title}</strong>{cite.after}</p>
+          <button type="button" class="button copy" data-copy="#cite"><Icon name="copy" /><span aria-live="polite">引用文をコピー</span></button>
+          {p.bibtex && <><h3>BibTeX</h3><pre id="bibtex" tabindex="0">{p.bibtex.trim()}</pre><button type="button" class="button copy" data-copy="#bibtex"><Icon name="copy" /><span aria-live="polite">BibTeXをコピー</span></button></>}
+        </section>
+      </div>
+
+      <aside aria-label="論文の情報"><div class="side">
+        <section>
+          <h2>書誌情報</h2>
+          <dl>
+            <dt>{dateName(p.type)}</dt><dd><time datetime={p.date}>{formatDate(p.date)}</time>（{p.fiscalYear}年度）</dd>
+            {p.venue && <><dt>{p.type.includes('patent') ? '公開・特許番号' : p.type.includes('thesis') ? '提出先' : '掲載先'}</dt><dd>{p.venue}</dd></>}
+            {p.detail && <><dt>{p.type.includes('patent') ? '番号・登録' : '巻号・ページ'}</dt><dd>{p.detail}</dd></>}
+            {p.location && <><dt>場所</dt><dd>{p.location}</dd></>}
+            {p.conferences.length > 0 && <><dt>会議</dt>{p.conferences.map((c: any) => <dd class="hit"><a href={c.href}>{c.id}</a>{c.url && <span class="over official"><A href={c.url}>公式サイト</A></span>}</dd>)}</>}
+            {p.projects.length > 0 && <><dt>プロジェクト</dt>{p.projects.map((x: any) => <dd class="hit"><a href={x.href}>{x.title}</a></dd>)}</>}
+            {(p.organizations.length > 0 || p.collaborative) && <><dt>{p.collaborative ? '共同研究' : '連携機関'}</dt>{p.organizations.map((o: any) => <dd class="hit"><a href={o.href}>{o.label}</a></dd>)}{!p.organizations.length && <dd>あり</dd>}</>}
+          </dl>
+        </section>
+        {p.keywords.length > 0 && <section><h2>キーワード</h2><p class="chips">{p.keywords.map((k: any) => <a class="chip" href={k.href}>{k.label}</a>)}</p></section>}
+        {p.awards.length > 0 && <section><h2>受賞</h2><ul class="stack">{p.awards.map((a: any) => <li class:list={{ hit: a.url }}><strong>{a.url ? <A href={a.url}>{a.name}</A> : a.name}</strong><span class="who">{[a.date && formatDate(a.date), a.by ?? a.event].filter(Boolean).join(' / ')}</span>{a.recipients && <span class="who">{a.recipients}</span>}</li>)}</ul></section>}
+      </div></aside>
+    </div>
+  </article>
+
+  {near.length > 0 && (
+    <section class="related">
+      <h2><span>関連する論文</span></h2>
+      <ul class="cards">{near.map((r: any) => <PaperCard paper={r.paper} />)}</ul>
+    </section>
+  )}
+</Base>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('.copy')) {
+    b.addEventListener('click', async () => {
+      const label = b.querySelector('span')!;
+      const text = label.textContent;
+      try {
+        await navigator.clipboard.writeText(document.querySelector(b.dataset.copy!)!.textContent!);
+        label.textContent = 'コピーしました';
+      } catch {
+        label.textContent = 'コピーできませんでした';
+      }
+      setTimeout(() => { label.textContent = text; }, 1800);
+    });
+  }
+</script>

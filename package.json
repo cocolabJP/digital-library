@@ -1,0 +1,25 @@
+{
+  "name": "cocolab-digital-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "岡山大学コンヴィヴィアルコンピューティング研究室（cocolab）の研究業績ライブラリ",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "keywords": "node scripts/keywords.mjs",
+    "members": "node scripts/members.mjs",
+    "new": "node scripts/new.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

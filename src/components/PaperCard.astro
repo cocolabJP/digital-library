@@ -1,0 +1,20 @@
+---
+import Thumb from './Thumb.astro';
+import { TYPES, STATUS } from '../lib/data.js';
+import { sortKey } from '../lib/dates.js';
+const { paper: p, eager = false } = Astro.props;
+---
+<li class="card" data-id={p.id} data-date={sortKey(p.date)} data-fy={p.fiscalYear} data-y={p.year} data-types={p.type.join(' ')} data-kw={p.keywords.map((k: any) => k.id).join(' ')} data-award={p.awards.length ? '1' : undefined} data-slides={p.slides.length ? '1' : undefined}>
+  <Thumb item={p} eager={eager} />
+  <div class="card-body">
+    <p class="tags">
+      {p.type.map((t: keyof typeof TYPES) => <span class="tag">{TYPES[t]}</span>)}
+      {p.status && <span class={`tag ${p.status}`}>{STATUS[p.status as keyof typeof STATUS]}</span>}
+      {p.awards.length > 0 && <span class="tag award">受賞</span>}
+      {p.draft && <span class="tag draft">下書き</span>}
+    </p>
+    <h3><a href={p.href}>{p.title}</a></h3>
+    <p class="card-authors">{p.authors.join(', ')}</p>
+    <p class="card-meta"><span class="card-venue">{p.conferences[0]?.id ?? p.venue}</span><time datetime={p.date}>{p.date.replaceAll('-', '.')}</time></p>
+  </div>
+</li>

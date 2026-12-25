@@ -1,0 +1,15 @@
+---
+// Markdown 本文の後処理: 単独行の URL を埋め込みに変え、サイト内リンクに公開先のパスを付け、外部リンクは新しいタブで開く
+import { NEW_TAB, embedHtml, resolveEmbed } from '../lib/embeds.js';
+import { href } from '../lib/data.js';
+const decode = (s: string) => s.replace(/&quot;/g, '"').replace(/&#(?:39|x27);/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+let html = await Astro.slots.render('default');
+for (const [whole, link, text] of [...html.matchAll(/<p><a href="([^"]+)">([^<]+)<\/a><\/p>/g)]) {
+  if (decode(link) !== decode(text)) continue;
+  const e = await resolveEmbed(decode(link));
+  if (e) html = html.replace(whole, () => embedHtml(e, { url: href }));
+}
+html = html.replace(/<a href="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (whole, url, rest, text) => (/target=/.test(rest) ? whole : `<a href="${url}"${rest} target="_blank" rel="noopener">${text}${/<img/.test(text) ? '' : NEW_TAB}</a>`));
+html = html.replace(/(<a\s[^>]*href=")(\/(?!\/)[^"]*)/g, (_, a, p) => a + href(p));
+---
+<div class="prose"><Fragment set:html={html} /></div>

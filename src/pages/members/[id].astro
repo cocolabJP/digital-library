@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import A from '../../components/A.astro';
+import Base from '../../layouts/Base.astro';
+import Body from '../../components/Body.astro';
+import PaperGrid from '../../components/PaperGrid.astro';
+import { library, memberFacts } from '../../lib/data.js';
+import { formatDate } from '../../lib/dates.js';
+import { COAUTHOR } from '../../lib/members.js';
+import { shortName } from '../../lib/vocabulary.js';
+export async function getStaticPaths() {
+  const { members } = await library();
+  return members.filter((m: any) => m.page).map((m: any) => ({ params: { id: m.id } }));
+}
+const { members } = await library();
+const m: any = members.find((x: any) => x.id === Astro.params.id);
+const Profile = m.profile && (await render(m.profile)).Content;
+const f = memberFacts(m);
+// 名簿に書かれている基本情報だけを出す
+const about = [m.group !== COAUTHOR && m.group, m.role, m.affiliation].filter(Boolean).join(' / ');
+const years = m.papers.length > 12 ? [...Map.groupBy(m.papers, (p: any) => p.fiscalYear)].sort(([a]: any, [b]: any) => b - a) : [];
+const month = (d: string) => formatDate(d.slice(0, 7));
+---
+<Base title={m.name} description={`${m.name}${m.sub && `（${m.sub}）`}の論文・発表の一覧です。`} crumbs={[['メンバー', '/members/']]}>
+  <header class="member-head">
+    <h1>{m.name}{m.sub && <small lang="en">{m.sub}</small>}</h1>
+    {about && <p>{about}</p>}
+    {m.url && <p class="actions"><A class="button" href={m.url}>Webサイト</A></p>}
+  </header>
+  <div class="detail">
+    <div class="detail-main">
+      {Profile && <div class="profile"><Body><Profile /></Body></div>}
+      <section id="papers">
+        <h2><span>論文</span>{m.papers.length > 0 && <small>{m.papers.length}件</small>}</h2>
+        {!m.papers.length && <p class="note">このライブラリに登録された論文はまだありません。</p>}
+        {years.length ? years.map(([y, list]: any) => <section class="by-year"><h3>{y}年度<small>{list.length}件</small></h3><PaperGrid papers={list} /></section>) : <PaperGrid papers={m.papers} />}
+      </section>
+    </div>
+
+    {m.papers.length > 0 && (
+      <aside aria-label={`${m.name}さんの論文の概要`}><div class="side">
+        <section>
+          <h2>概要</h2>
+          <dl>
+            <dt>論文</dt>
+            <dd>{m.papers.length}件{f.types.length > 1 ? <ul class="plain">{f.types.map((t) => <li>{t.name}<span class="n">{t.n}件</span></li>)}</ul> : `（${f.types[0].name}）`}</dd>
+            <dt>発表時期</dt><dd>{month(f.first)}{month(f.first) !== month(f.last) && ` 〜 ${month(f.last)}`}</dd>
+            {m.awards.length > 0 && <><dt>受賞</dt><dd>{m.awards.length}件</dd></>}
+          </dl>
+        </section>
+        {f.keywords.length > 0 && <section><h2>主なキーワード</h2><p class="chips">{f.keywords.map((k: any) => <a class="chip" href={k.href} title={k.label}>{shortName(k)}</a>)}</p></section>}
+        {f.projects.length > 0 && <section><h2>プロジェクト</h2><ul class="stack">{f.projects.map((x: any) => <li class="hit"><a href={x.href}>{x.title}</a></li>)}</ul></section>}
+        {m.awards.length > 0 && (
+          <section><h2>受賞</h2>
+            <ul class="stack">{m.awards.map((a: any) => <li class:list={{ hit: a.href }}><strong>{a.name}</strong><span class="who">{[a.event ?? a.by, formatDate(a.date)].filter(Boolean).join(' / ')}</span>{a.href ? <A href={a.href}>{a.title}</A> : a.title}</li>)}</ul>
+          </section>
+        )}
+        {f.coauthors.length > 0 && <section><h2>{f.ranked ? '共著の多い人' : '共著者'}</h2><ul class="plain">{f.coauthors.map((c: any) => <li class="hit"><a href={c.member.href}>{c.member.name}</a>{f.coauthors[0].n > 1 && <span class="n">{c.n}件</span>}</li>)}</ul></section>}
+      </div></aside>
+    )}
+  </div>
+</Base>

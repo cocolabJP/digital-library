@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { library } from '../../lib/data.js';
+import { COAUTHOR } from '../../lib/members.js';
+const { members } = await library();
+// 区分も人も名簿に書かれた順に並べる。共著者だけは最後に置き、論文の多い順にする
+const groups = [...Map.groupBy(members.filter((m: any) => m.page), (m: any) => m.group)].sort(([a], [b]) => Number(a === COAUTHOR) - Number(b === COAUTHOR));
+const ordered = (group: string, list: any[]) => (group === COAUTHOR ? list.toSorted((a, b) => b.papers.length - a.papers.length || a.name.localeCompare(b.name, 'ja')) : list);
+---
+<Base title="メンバー" banner="メンバー">
+  <div class="library">
+    <nav id="years" aria-label="区分へ移動">{groups.map(([g, list], i) => <a href={`#g${i + 1}`}>{g}<small>{list.length}</small></a>)}</nav>
+    <div>
+      {groups.map(([g, list], i) => (
+        <section class="year" id={`g${i + 1}`}>
+          <h2><span>{g}</span><small>{list.length}名</small></h2>
+          <ul class="keyword-list people">
+            {ordered(g, list).map((m: any) => (
+              <li class="hit">
+                <p><a href={m.href}>{m.name}</a>{m.sub && <span class="who" lang="en">{m.sub}</span>}{(m.role || m.affiliation) && <span class="who">{[m.role, m.affiliation].filter(Boolean).join(' / ')}</span>}</p>
+                {m.papers.length > 0 && <span class="n">{m.papers.length}件</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

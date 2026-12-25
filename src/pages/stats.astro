@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { TYPES, href, library } from '../lib/data.js';
+import { formatDate } from '../lib/dates.js';
+import { ERA } from '../lib/era.js';
+import { statistics } from '../lib/stats.js';
+import { shortName } from '../lib/vocabulary.js';
+const lib = await library();
+const s = statistics(lib, TYPES);
+const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+const tracks = [...s.tracks.map((t) => ({ ...t, to: (y: number) => href(t.id === 'others' ? `/#y${y}` : `/?type=${t.id}#y${y}`) })), { ...s.awards, to: (y: number) => href(`/awards/#y${y}`) }];
+const split = (t: any, y: any) => t.parts.map((name: string, i: number) => [name, y.counts[i]]).filter(([, n]: any) => n);
+const most = Math.max(...s.keywords.flatMap((k) => k.years));
+const heat = (n: number) => Math.ceil(n / most * 5);
+// 「2024年4月」の線を引く列
+const edge = s.years.indexOf(ERA.fiscalYear);
+const counts = (t: { n: number; after: number }) => (edge > 0 ? `${t.n}件（${ERA.after} ${t.after}件）` : `${t.n}件`);
+const month = (d: string) => formatDate(d.slice(0, 7));
+const span = (x: any) => { const a = month(x.papers.at(-1).date); const b = month(x.papers[0].date); return a === b ? a : `${a}〜${b}`; };
+// 「IEICE SeMI（電子情報通信学会…）」を、名前と補足に分ける
+const nameParts = (x: any) => { const [, name, note] = (x.label ?? x).match(/^(.*?)(?:（(.*)）)?$/); return { name, note, link: x.href }; };
+const rankings = [{ title: '論文誌・ジャーナル', list: s.journals }, { title: '会議・研究会', list: s.conferences }, { title: '連携機関', list: s.organizations }];
+---
+<Base title="統計" banner="統計">
+  <section class="graphs">
+    <h2><span>年度ごとの推移</span><small>{formatDate(now)}時点</small></h2>
+    <div class="chart" style={`--years: ${s.years.length}; --edge: ${edge}`} data-edge={edge > 0 ? '' : undefined}>
+      <section class="graph" id="g-papers">
+        <header><h3>論文・受賞</h3><p class="legend" aria-hidden="true"><i class="pair k1">岡大研究室が筆頭</i><i class="pair k2">そのほかが筆頭</i>{edge > 0 && <i class="edge">{ERA.label}</i>}</p></header>
+        <div class="lane axis"><ol aria-hidden="true">{s.years.map((y) => <li><span>{String(y).slice(0, 2)}</span>{String(y).slice(2)}</li>)}</ol></div>
+        {tracks.map((t) => (
+          <div class:list={['lane', t.id]}>
+            <p>{t.name}&ensp;<span class="who">{counts(t)}</span></p>
+            <ul class="stacks">
+              {t.years.map((y: any) => (
+                <li>{y.n > 0 && (
+                  <a href={t.to(y.year)} aria-label={`${y.year}年度の${t.name} ${y.n}件（${split(t, y).map(([name, n]: any) => `${name} ${n}件`).join('、')}）`} data-tip={JSON.stringify([`${y.n}件`, `${y.year}年度 ${t.name}`, ...split(t, y).map(([name, n]: any) => `${name} ${n}件`)])}>
+                    <b>{y.n}</b>{y.counts.toReversed().map((n: number, i: number) => Array.from({ length: n }, () => <i class={`k${y.counts.length - i}`} />))}
+                  </a>
+                )}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="graph" id="g-projects">
+        <header><h3>プロジェクト</h3></header>
+        <div class="lane axis"><ol aria-hidden="true">{s.years.map((y) => <li><span>{String(y).slice(0, 2)}</span>{String(y).slice(2)}</li>)}</ol></div>
+        {s.projects.map(({ project: x, years, from, to }) => (
+          <div class="lane hit" data-tip={JSON.stringify([`${x.papers.length}件`, x.title, span(x)])}>
+            <p><a href={x.href}>{x.title}</a>&ensp;<span class="who">{x.papers.length}件</span></p>
+            <ol class="span" style={`--from: ${from}; --to: ${to}`}>
+              {years.map((n, i) => <li>{n > 0 && <><span class="sr">{s.years[i]}年度 </span><b>{n}</b><span class="sr">件</span></>}</li>)}
+            </ol>
+          </div>
+        ))}
+      </section>
+
+      <section class="graph" id="g-keywords">
+        <header><h3>主なキーワード</h3></header>
+        <div class="lane axis"><ol aria-hidden="true">{s.years.map((y) => <li><span>{String(y).slice(0, 2)}</span>{String(y).slice(2)}</li>)}</ol></div>
+        {s.keywords.map((k) => (
+          <div class="lane hit">
+            <p><a href={k.keyword.href}>{shortName(k.keyword)}</a>&ensp;<span class="who">{k.n}件</span></p>
+            <ol class="heat">{k.years.map((n, i) => <li class={n ? `h${heat(n)}` : undefined}>{n > 0 && <><span class="sr">{s.years[i]}年度 </span>{n}<span class="sr">件</span></>}</li>)}</ol>
+          </div>
+        ))}
+      </section>
+
+    </div>
+  </section>
+
+  <section class="related">
+    <h2><span>主な発表先と連携機関</span></h2>
+    <div class="ranks">
+      {rankings.map(({ title, list }) => (
+        <section>
+          <h3>{title}</h3>
+          <ol class="keyword-list">
+            {list.map(({ key, n }: any) => { const x = nameParts(key); return <li class:list={{ hit: x.link }}><div>{x.link ? <a href={x.link}>{x.name}</a> : x.name}{x.note && <p class="who">{x.note}</p>}</div><span class="n">{n}件</span></li>; })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<script>
+  // 内訳の吹き出し（同じ内容はリンクの読み上げにもある）
+  const chart = document.querySelector<HTMLElement>('.chart')!;
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden', 'true');
+  document.body.append(tip);
+  const show = (el: HTMLElement) => {
+    tip.replaceChildren(...(JSON.parse(el.dataset.tip!) as string[]).map((text, i) => { const p = document.createElement(i ? 'p' : 'strong'); p.textContent = text; return p; }));
+    tip.hidden = false;
+    const r = (el.querySelector('b') ?? el).getBoundingClientRect();
+    const box = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(innerWidth - box.width - 8, r.left + r.width / 2 - box.width / 2))}px`;
+    tip.style.top = `${r.top - box.height - 16 < header.offsetHeight ? r.bottom + 8 : r.top - box.height - 8}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+  for (const el of chart.querySelectorAll<HTMLElement>('[data-tip]')) {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(el); });
+    el.addEventListener('blur', hide);
+  }
+  window.addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+</script>
