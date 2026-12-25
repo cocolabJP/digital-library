@@ -1,7 +1,7 @@
 # cocolab digital library
 
 論文1本につき Markdown ファイル1つを書くと、一覧・検索・キーワード・受賞などのページを備えた静的サイトができます。
-元のデータは [Scrapbox 版](https://scrapbox.io/cocolab-jp/) です。公開ページは https://cocolabjp.github.io/digital-library/ です。
+元のデータは [Scrapbox 版](https://scrapbox.io/cocolab-jp/) です。公開ページは https://dl.cocolab.jp/ です。
 
 ## 使い始める
 
@@ -126,7 +126,7 @@ npm run members -- add       # 名簿に無い著者をまとめて追加
 
 ## 公開する
 
-GitHub Pages が `docs/` を https://cocolabjp.github.io/digital-library/ として公開します。内容を変えたら、ビルドしてから `docs/` も一緒にコミットします。
+GitHub Pages が `docs/` を https://dl.cocolab.jp/ として公開します（独自ドメインは `public/CNAME` で指定しています。消さないでください）。内容を変えたら、ビルドしてから `docs/` も一緒にコミットします。
 
 ```sh
 npm test
@@ -140,7 +140,7 @@ git push
 初回だけ、GitHub のリポジトリで Settings → Pages を開き、Source を「Deploy from a branch」、Branch を `main`、フォルダを `/docs` にします。
 
 - `docs/` はビルドのたびに作り直されます。手で置いたファイルは消えるので、配布するファイルは `public/` に置いてください。
-- 手元で公開時と同じ状態を見るには、ビルドの後に `npm run preview` を実行し、表示された URL の `/digital-library/` を開きます。
+- 手元で公開時と同じ状態を見るには、ビルドの後に `npm run preview` を実行し、表示された URL を開きます。
 - 別の場所で公開するときは `SITE_URL=https://example.jp SITE_BASE=/library npm run build` のように指定します。
 
 ### 公開したくないもの

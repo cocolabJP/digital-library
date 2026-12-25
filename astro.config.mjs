@@ -1,13 +1,12 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 
-// 公開先は GitHub Pages（https://cocolabjp.github.io/digital-library/）。docs/ に書き出してコミットする。
+// 公開先は GitHub Pages（https://dl.cocolab.jp/）。docs/ に書き出してコミットする。独自ドメインは public/CNAME で指定している。
 // 別の場所で公開するときは環境変数で変更できます。
 //   SITE_URL=https://example.jp SITE_BASE=/library npm run build
-const dev = process.argv.includes('dev'); // 手元の確認（npm run dev）では http://localhost:4321/ のまま開けるようにする
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://cocolabjp.github.io',
-  base: process.env.SITE_BASE ?? (dev ? '/' : '/digital-library/'),
+  site: process.env.SITE_URL ?? 'https://dl.cocolab.jp',
+  base: process.env.SITE_BASE ?? '/',
   outDir: './docs',
   trailingSlash: 'always',
   // localhost と 127.0.0.1 のどちらでも開けるようにする（このパソコンの中だけで、外部には公開されない）
