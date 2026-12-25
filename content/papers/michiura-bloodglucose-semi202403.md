@@ -13,9 +13,11 @@ keywords:
   - Nudge
   - Behavior Change
   - Human-Food Interaction
+pdf: https://yukimat.jp/data/pdf/paper/BloodGlucose_c_202403_michiura_SeMI.pdf
 links:
   - label: Conference
     url: https://ken.ieice.org/ken/paper/20240229AcCy/
+image: ../images/michiura-bloodglucose-semi202403.webp # 論文 4 ページ・図2 タスク (1) で表示した画像例
 bibtex: |
   @inproceedings{bib:michiura_bloodGlucose_semi202403,
     author={道浦 菜々子 and 松田 裕貴 and 諏訪 博彦 and 安本 慶一},

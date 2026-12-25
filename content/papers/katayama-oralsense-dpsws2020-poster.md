@@ -2,7 +2,7 @@
 title: 口腔内画像撮影支援システムの提案
 date: 2020-11-11 # researchmap の年月日
 type: domestic
-authors: 片山洋平, 松井智一, 佐藤佑磨, 中岡黎, Chang Xin, Dang Chenyu, 松田裕貴, 安本慶一
+authors: 片山洋平, 松井智一, 佐藤佑磨, 中岡黎, Chang Xin, Dang Chenyu, 松田裕貴
 venue: 第28回マルチメディア通信と分散処理ワークショップ（DPSWS '20）
 detail: pp.253-256
 location: 静岡県伊東市
@@ -24,11 +24,11 @@ awards:
   - name: 優秀ポスター賞
     date: 2020-11
     event: DPSWS2020
-    recipients: 片山洋平, 松井智一, 佐藤佑磨, 中岡黎, Chang Xin, Dang Chenyu, 松田裕貴, 安本慶一
+    recipients: 片山洋平, 松井智一, 佐藤佑磨, 中岡黎, Chang Xin, Dang Chenyu, 松田裕貴
 image: ../images/katayama-oralsense-dpsws2020-poster.webp # 論文 3 ページ・図3 口腔画像撮影支援システムの構成図
 bibtex: |
   @inproceedings{bib:katayama_OralSense_dpsws2020_poster,
-    author={片山 洋平 and 松井 智一 and 佐藤 佑磨 and 中岡 黎 and Chang Xin and Dang Chenyu and 松田 裕貴 and 安本 慶一},
+    author={片山 洋平 and 松井 智一 and 佐藤 佑磨 and 中岡 黎 and Chang Xin and Dang Chenyu and 松田 裕貴},
     title={口腔内画像撮影支援システムの提案},
     booktitle={第28回マルチメディア通信と分散処理ワークショップ（DPSWS '20）},
     year={2020},

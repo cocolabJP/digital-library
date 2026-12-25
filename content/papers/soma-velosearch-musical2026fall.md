@@ -5,6 +5,7 @@ type: international
 status: in-press
 authors: Soma Sugioka, Yuki Matsuda
 venue: 6th International Workshop on Mobile Ubiquitous Systems, Infrastructures, Communications and AppLications (MUSICAL '26 Fall)
+detail: LNICST, Vol.730
 conferences:
   - MobiQuitous2026
 keywords:
@@ -19,7 +20,10 @@ bibtex: |
     author={Sugioka, Soma and Matsuda, Yuki},
     title={{Mobile Microphone-Based Sound Source Detection and Localization across Diverse Acoustic Scenes}},
     booktitle={6th International Workshop on Mobile Ubiquitous Systems, Infrastructures, Communications and AppLications (MUSICAL '26 Fall)},
-    year={2026},
+    series={Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering},
+    volume={730},
+    year={2027},
+    note={To appear},
     doi={},
     url={}
   }

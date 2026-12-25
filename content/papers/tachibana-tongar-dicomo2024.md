@@ -22,7 +22,7 @@ links:
   - label: 情報処理学会 電子図書館
     url: https://ipsj.ixsq.nii.ac.jp/records/240122
 awards:
-  - name: ヤングリサーチャー賞
+  - name: ヤングリサーチャ賞
     date: 2024-06-28
     event: DICOMO2024
     recipients: 立花巧樹, 呉健朗, 松田裕貴, 諏訪博彦, 安本慶一

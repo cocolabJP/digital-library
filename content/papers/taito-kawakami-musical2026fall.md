@@ -5,6 +5,7 @@ type: international
 status: in-press
 authors: Taito Yoshimura, Yoshihiro Kawakami, Mayu Miyake, Taiga Tsuzuki, Yuki Matsuda
 venue: 6th International Workshop on Mobile Ubiquitous Systems, Infrastructures, Communications and AppLications (MUSICAL '26 Fall)
+detail: LNICST, Vol.730
 conferences:
   - MobiQuitous2026
 keywords:
@@ -22,7 +23,10 @@ bibtex: |
     author={Yoshimura, Taito and Kawakami, Yoshihiro and Miyake, Mayu and Tsuzuki, Taiga and Matsuda, Yuki},
     title={{Call-Integrated Audio Stream Injection for Reliable Remote Pointing over Telephony Channels}},
     booktitle={6th International Workshop on Mobile Ubiquitous Systems, Infrastructures, Communications and AppLications (MUSICAL '26 Fall)},
-    year={2026},
+    series={Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering},
+    volume={730},
+    year={2027},
+    note={To appear},
     doi={},
     url={}
   }
